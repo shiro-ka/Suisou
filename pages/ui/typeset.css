@@ -55,6 +55,21 @@
   border-radius: var(--suisou-radius);
 }
 
+[data-suisou-text~="typeset"] :where(figure:has(> :is(img, video) ~ :is(img, video))) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--suisou-space-2);
+  align-items: center;
+}
+@media (width >= 768px) {
+  [data-suisou-text~="typeset"] :where(figure:has(> :nth-child(3 of :is(img, video)))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-suisou-text~="typeset"] :where(figure:has(> :nth-child(4 of :is(img, video)))) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+[data-suisou-text~="typeset"] :where(figure:has(> :is(img, video) ~ :is(img, video)) > figcaption) {
+  grid-column: 1 / -1;
+  margin-block-start: 0;
+}
+
 [data-suisou-text~="typeset"] :where(figure:not(:has(> pre)) > figcaption) {
   margin-block-start: var(--suisou-space-2);
   text-align: center;
