@@ -65,17 +65,16 @@
   [data-suisou-text~="typeset"] :where(figure:has(> :nth-child(3 of :is(img, video)))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   [data-suisou-text~="typeset"] :where(figure:has(> :nth-child(4 of :is(img, video)))) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-[data-suisou-text~="typeset"] :where(figure:has(> :is(img, video) ~ :is(img, video)) > figcaption) {
-  grid-column: 1 / -1;
-  margin-block-start: 0;
-}
-
 [data-suisou-text~="typeset"] :where(figure:not(:has(> pre)) > figcaption) {
   margin-block-start: var(--suisou-space-2);
   text-align: center;
   font-size: var(--suisou-fs-12);
   line-height: calc(var(--suisou-lh-12) + 0.25rem);
   color: var(--suisou-color-text-note);
+}
+[data-suisou-text~="typeset"] :where(figure:has(> :is(img, video) ~ :is(img, video)) > figcaption) {
+  grid-column: 1 / -1;
+  margin-block-start: 0;
 }
 
 [data-suisou-text~="typeset"] :where(dt) { color: var(--suisou-color-text-note); font-weight: 700; }
