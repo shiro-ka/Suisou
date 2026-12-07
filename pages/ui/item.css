@@ -153,6 +153,7 @@
 [data-suisou-item~="tag"] > svg {
   width: var(--suisou-size-icon-small);
   height: var(--suisou-size-icon-small);
+  margin-block: 0;
   flex: none;
 }
 

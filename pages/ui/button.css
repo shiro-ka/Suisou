@@ -30,6 +30,7 @@
 :where([data-suisou-body] button, [data-suisou-button]) > svg {
   width: var(--suisou-size-icon);
   height: var(--suisou-size-icon);
+  margin-block: calc((1lh - var(--suisou-size-icon)) / 2);
   flex-shrink: 0;
 }
 
@@ -60,7 +61,7 @@
 }
 
 [data-suisou-button~="icon"] {
-  padding: calc((var(--suisou-size-button) - var(--suisou-size-icon)) / 2 - 1px);
+  padding-inline: calc((var(--suisou-size-button) - var(--suisou-size-icon)) / 2 - 1px);
 }
 
 [data-suisou-button~="block"] {
