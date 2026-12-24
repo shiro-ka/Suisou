@@ -125,6 +125,25 @@
 [data-suisou-item~="square"]:where([data-suisou-item~="small"]) { --suisou-size-square: 1.5rem; }
 [data-suisou-item~="square"]:where([data-suisou-item~="large"]) { --suisou-size-square: 3rem; font-size: var(--suisou-fs-16); line-height: var(--suisou-lh-16); }
 
+[data-suisou-item~="frame"] {
+  display: block;
+  position: relative;
+  background: var(--suisou-color-item);
+  border: 1px var(--suisou-bd-style, solid) var(--suisou-color-line-weak);
+  border-radius: var(--suisou-radius);
+  color: var(--suisou-color-text-note);
+  font-size: var(--suisou-fs-12);
+  line-height: var(--suisou-lh-12);
+  padding: 0;
+  overflow: hidden;
+}
+:where([data-suisou-item~="frame"] > :is(img, video, canvas, picture), [data-suisou-item~="frame"] > picture > img) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
 [data-suisou-item~="tag"] {
   display: inline-flex;
   align-items: center;

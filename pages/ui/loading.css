@@ -217,7 +217,7 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
 @keyframes suisou-loading-rise-a { to { transform: translateY(-192px); } }
 @keyframes suisou-loading-rise-b { to { transform: translateY(-240px); } }
 
-:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"]):not(img)[aria-busy="true"] {
+:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"] {
   position: relative;
   isolation: isolate;
   color: transparent;
@@ -227,9 +227,9 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
   animation: suisou-loading-in 0.2s ease-out var(--suisou-loading-delay, 0.4s) both;
 }
 [data-suisou-item~="circle"]:not(img)[aria-busy="true"] { clip-path: circle(50%); }
-:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"]):not(img)[aria-busy="true"] > * { visibility: hidden; }
-:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"]):not(img)[aria-busy="true"]::before,
-:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"]):not(img)[aria-busy="true"]::after {
+:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"] > * { visibility: hidden; }
+:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::before,
+:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::after {
   content: "";
   position: fixed;
   z-index: -1;
@@ -239,7 +239,7 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
   height: calc(100vh + 240px);
   pointer-events: none;
 }
-:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"]):not(img)[aria-busy="true"]::before {
+:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::before {
   background:
     radial-gradient(circle at 86px 42px, var(--suisou-color-tint) 1px, transparent 1.5px),
     radial-gradient(circle at 16px 22px, var(--suisou-color-tint) 1.5px, transparent 2.0px),
@@ -253,7 +253,7 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
   background-size: 160px 192px;
   animation: suisou-loading-rise-a 12s linear infinite;
 }
-:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"]):not(img)[aria-busy="true"]::after {
+:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::after {
   background:
     radial-gradient(circle at 157px 23px, transparent 3.5px, var(--suisou-color-tint) 4.0px 5.0px, transparent 5.5px),
     radial-gradient(circle at 20px 64px, transparent 2px, var(--suisou-color-tint) 2.5px 3.5px, transparent 4px),
@@ -271,14 +271,14 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
   }
   :where([data-suisou-body] progress:not(:indeterminate))::-webkit-progress-value { animation: none; }
   :where([data-suisou-body] progress:not(:indeterminate))::-moz-progress-bar { animation: none; }
-  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"]):not(img)[aria-busy="true"] { animation-duration: 1ms; }
-  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"]):not(img)[aria-busy="true"]::before,
-  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"]):not(img)[aria-busy="true"]::after { animation: none; }
+  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"] { animation-duration: 1ms; }
+  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::before,
+  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::after { animation: none; }
 }
 
 @media (forced-colors: active) {
-  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"]):not(img)[aria-busy="true"]::before,
-  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"]):not(img)[aria-busy="true"]::after { display: none; }
+  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::before,
+  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::after { display: none; }
   :where([data-suisou-body] progress:indeterminate) { color: Highlight; forced-color-adjust: none; }
   :where([data-suisou-body] progress:not(:indeterminate)) {
     forced-color-adjust: none;
