@@ -121,9 +121,9 @@
   border-radius: var(--suisou-radius);
 }
 [data-suisou-item~="circle"]:where([data-suisou-item~="small"]) { --suisou-size-circle: 1.5rem; }
-[data-suisou-item~="circle"]:where([data-suisou-item~="large"]) { --suisou-size-circle: 3rem; font-size: var(--suisou-fs-16); }
+[data-suisou-item~="circle"]:where([data-suisou-item~="large"]) { --suisou-size-circle: 3rem; font-size: var(--suisou-fs-16); line-height: var(--suisou-lh-16); }
 [data-suisou-item~="square"]:where([data-suisou-item~="small"]) { --suisou-size-square: 1.5rem; }
-[data-suisou-item~="square"]:where([data-suisou-item~="large"]) { --suisou-size-square: 3rem; font-size: var(--suisou-fs-16); }
+[data-suisou-item~="square"]:where([data-suisou-item~="large"]) { --suisou-size-square: 3rem; font-size: var(--suisou-fs-16); line-height: var(--suisou-lh-16); }
 
 [data-suisou-item~="tag"] {
   display: inline-flex;
