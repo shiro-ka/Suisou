@@ -127,7 +127,6 @@
 
 [data-suisou-item~="frame"] {
   display: block;
-  position: relative;
   background: var(--suisou-color-item);
   border: 1px var(--suisou-bd-style, solid) var(--suisou-color-line-weak);
   border-radius: var(--suisou-radius);

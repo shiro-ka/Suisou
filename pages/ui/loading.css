@@ -218,7 +218,6 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
 @keyframes suisou-loading-rise-b { to { transform: translateY(-240px); } }
 
 :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"] {
-  position: relative;
   isolation: isolate;
   color: transparent;
   pointer-events: none;
