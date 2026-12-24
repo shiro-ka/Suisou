@@ -103,6 +103,7 @@ THEMES = [
 ACCENTS = [("clown",55),("turtle",122),("konbu",188),("jelly",212),("aqua",255),
            ("uni",282),("coral",308),("la-mer",332),("seal",355)]
 RENAMED = {"blue": "aqua", "indigo": "uni", "magenta": "la-mer"}
+OLD_NAMES_IN_CSS = True
 
 FLOOR = {"selected":0.055, "semantic":0.055, "textNote":0.08, "tintHue":0.05}
 SEM_OFFSET = 0.15
@@ -357,7 +358,7 @@ def theme_block(t, tk):
 UNSET = ":where(:root:not([data-suisou-theme], :has([data-suisou-theme])))"
 
 def accent_names(an):
-    return [an] + [o for o, n in RENAMED.items() if n == an]
+    return [an] + [o for o, n in RENAMED.items() if n == an and OLD_NAMES_IN_CSS]
 
 def accent_attr(an):
     names = accent_names(an)
