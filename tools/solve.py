@@ -100,8 +100,9 @@ THEMES = [
     {"name":"fjord",  "ladder":"dark", "h":281, "cs":0.037, "ar":0.85, "lift":0.015, "ct":0.025},
     {"name":"shoal",  "ladder":"dim",  "h":265, "cs":0.020, "ar":0.60},
 ]
-ACCENTS = [("clown",55),("turtle",122),("konbu",188),("jelly",212),("blue",255),
-           ("indigo",282),("coral",308),("magenta",332),("seal",355)]
+ACCENTS = [("clown",55),("turtle",122),("konbu",188),("jelly",212),("aqua",255),
+           ("uni",282),("coral",308),("la-mer",332),("seal",355)]
+RENAMED = {"blue": "aqua", "indigo": "uni", "magenta": "la-mer"}
 
 FLOOR = {"selected":0.055, "semantic":0.055, "textNote":0.08, "tintHue":0.05}
 SEM_OFFSET = 0.15
@@ -311,7 +312,7 @@ THEME_TOKENS = ["color-bg", "color-panel", "color-item", "color-tint",
 ACCENT_TOKENS = ["color-accent", "color-accent-tint"]
 
 DEFAULT_THEME  = "trench"
-DEFAULT_ACCENT = "jelly"
+DEFAULT_ACCENT = "aqua"
 
 def css_color(v, alpha=None):
     L, C, H = v
@@ -353,6 +354,17 @@ def theme_block(t, tk):
     L.append("}")
     return L
 
+UNSET = ":where(:root:not([data-suisou-theme], :has([data-suisou-theme])))"
+
+def accent_names(an):
+    return [an] + [o for o, n in RENAMED.items() if n == an]
+
+def accent_attr(an):
+    names = accent_names(an)
+    if len(names) == 1:
+        return f'[data-suisou-theme~="{an}"]'
+    return ":is(" + ", ".join(f'[data-suisou-theme~="{n}"]' for n in names) + ")"
+
 def write_css(data):
 
     L = ["[data-suisou-theme] {",
@@ -362,13 +374,23 @@ def write_css(data):
         any_tokens = next(iter(t["accents"].values()))["tokens"]
         L += theme_block(t, any_tokens)
         L.append("")
+    every = ", ".join(f'[data-suisou-theme~="{n}"]' for an, _ in ACCENTS for n in accent_names(an))
     for t in data["themes"]:
         for an, a in t["accents"].items():
             if not a["available"]:
                 continue
-            sel = f'[data-suisou-theme~="{t["name"]}"][data-suisou-theme~="{an}"]'
+            sel = f'[data-suisou-theme~="{t["name"]}"]{accent_attr(an)}'
+            if an == DEFAULT_ACCENT:
+                sel += f',\n:where([data-suisou-theme~="{t["name"]}"]:not({every}))'
             L += css_block(sel, ACCENT_TOKENS, a["tokens"])
             L.append("")
+    t = next(x for x in data["themes"] if x["name"] == DEFAULT_THEME)
+    B = theme_block(t, t["accents"][DEFAULT_ACCENT]["tokens"])
+    L += [f"{UNSET} {{", "  color-scheme: dark;",
+          *[f"  --suisou-{n}: {css_color(*SHARED[n])};" for n in SHARED_TOKENS],
+          *B[1:-1],
+          *css_block("", ACCENT_TOKENS, t["accents"][DEFAULT_ACCENT]["tokens"])[1:-1],
+          "}", ""]
 
     p = os.path.join(HERE, os.pardir, "pages", "palette.css")
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -392,6 +414,7 @@ def write_site_data(data):
         "accentTokens": ACCENT_TOKENS,
         "sharedTokens": SHARED_TOKENS,
         "default": {"theme": DEFAULT_THEME, "accent": DEFAULT_ACCENT},
+        "renamed": RENAMED,
         "hex": {t["name"]: {a: {n: (None if d is None else d["hex"]) for n, d in v["tokens"].items()}
                             for a, v in t["accents"].items()}
                 for t in data["themes"]},

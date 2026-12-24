@@ -10,10 +10,10 @@ const SUISOU = {
     "turtle",
     "konbu",
     "jelly",
-    "blue",
-    "indigo",
+    "aqua",
+    "uni",
     "coral",
-    "magenta",
+    "la-mer",
     "seal"
    ],
    "recommended": [
@@ -21,10 +21,10 @@ const SUISOU = {
     "turtle",
     "konbu",
     "jelly",
-    "blue",
-    "indigo",
+    "aqua",
+    "uni",
     "coral",
-    "magenta",
+    "la-mer",
     "seal"
    ],
    "warnings": {}
@@ -39,10 +39,10 @@ const SUISOU = {
     "turtle",
     "konbu",
     "jelly",
-    "blue",
-    "indigo",
+    "aqua",
+    "uni",
     "coral",
-    "magenta",
+    "la-mer",
     "seal"
    ],
    "recommended": [
@@ -50,10 +50,10 @@ const SUISOU = {
     "turtle",
     "konbu",
     "jelly",
-    "blue",
-    "indigo",
+    "aqua",
+    "uni",
     "coral",
-    "magenta",
+    "la-mer",
     "seal"
    ],
    "warnings": {}
@@ -68,10 +68,10 @@ const SUISOU = {
     "turtle",
     "konbu",
     "jelly",
-    "blue",
-    "indigo",
+    "aqua",
+    "uni",
     "coral",
-    "magenta",
+    "la-mer",
     "seal"
    ],
    "recommended": [
@@ -79,10 +79,10 @@ const SUISOU = {
     "turtle",
     "konbu",
     "jelly",
-    "blue",
-    "indigo",
+    "aqua",
+    "uni",
     "coral",
-    "magenta",
+    "la-mer",
     "seal"
    ],
    "warnings": {}
@@ -97,10 +97,10 @@ const SUISOU = {
     "turtle",
     "konbu",
     "jelly",
-    "blue",
-    "indigo",
+    "aqua",
+    "uni",
     "coral",
-    "magenta",
+    "la-mer",
     "seal"
    ],
    "recommended": [
@@ -108,10 +108,10 @@ const SUISOU = {
     "turtle",
     "konbu",
     "jelly",
-    "blue",
-    "indigo",
+    "aqua",
+    "uni",
     "coral",
-    "magenta",
+    "la-mer",
     "seal"
    ],
    "warnings": {}
@@ -135,11 +135,11 @@ const SUISOU = {
    "hue": 212
   },
   {
-   "name": "blue",
+   "name": "aqua",
    "hue": 255
   },
   {
-   "name": "indigo",
+   "name": "uni",
    "hue": 282
   },
   {
@@ -147,7 +147,7 @@ const SUISOU = {
    "hue": 308
   },
   {
-   "name": "magenta",
+   "name": "la-mer",
    "hue": 332
   },
   {
@@ -184,7 +184,12 @@ const SUISOU = {
  ],
  "default": {
   "theme": "trench",
-  "accent": "jelly"
+  "accent": "aqua"
+ },
+ "renamed": {
+  "blue": "aqua",
+  "indigo": "uni",
+  "magenta": "la-mer"
  },
  "hex": {
   "hadal": {
@@ -320,7 +325,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#396067",
     "line-strong-on-accent-tint": "#507379"
    },
-   "blue": {
+   "aqua": {
     "color-bg": "#18181b",
     "color-panel": "#212124",
     "color-item": "#303033",
@@ -353,7 +358,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#495b72",
     "line-strong-on-accent-tint": "#5e6e83"
    },
-   "indigo": {
+   "uni": {
     "color-bg": "#18181b",
     "color-panel": "#212124",
     "color-item": "#303033",
@@ -419,7 +424,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#61536d",
     "line-strong-on-accent-tint": "#74677e"
    },
-   "magenta": {
+   "la-mer": {
     "color-bg": "#18181b",
     "color-panel": "#212124",
     "color-item": "#303033",
@@ -619,7 +624,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#2f6169",
     "line-strong-on-accent-tint": "#48737b"
    },
-   "blue": {
+   "aqua": {
     "color-bg": "#11172b",
     "color-panel": "#1a2135",
     "color-item": "#282f45",
@@ -652,7 +657,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#3c5b80",
     "line-strong-on-accent-tint": "#536e8f"
    },
-   "indigo": {
+   "uni": {
     "color-bg": "#11172b",
     "color-panel": "#1a2135",
     "color-item": "#282f45",
@@ -718,7 +723,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#635074",
     "line-strong-on-accent-tint": "#766584"
    },
-   "magenta": {
+   "la-mer": {
     "color-bg": "#11172b",
     "color-panel": "#1a2135",
     "color-item": "#282f45",
@@ -918,7 +923,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#365d64",
     "line-strong-on-accent-tint": "#4e7076"
    },
-   "blue": {
+   "aqua": {
     "color-bg": "#121325",
     "color-panel": "#1b1c2f",
     "color-item": "#292a3f",
@@ -951,7 +956,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#3c577a",
     "line-strong-on-accent-tint": "#536b89"
    },
-   "indigo": {
+   "uni": {
     "color-bg": "#121325",
     "color-panel": "#1b1c2f",
     "color-item": "#292a3f",
@@ -1017,7 +1022,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#614c72",
     "line-strong-on-accent-tint": "#736182"
    },
-   "magenta": {
+   "la-mer": {
     "color-bg": "#121325",
     "color-panel": "#1b1c2f",
     "color-item": "#292a3f",
@@ -1217,7 +1222,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#45747d",
     "line-strong-on-accent-tint": "#5b848c"
    },
-   "blue": {
+   "aqua": {
     "color-bg": "#262b36",
     "color-panel": "#303540",
     "color-item": "#404550",
@@ -1250,7 +1255,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#556e8d",
     "line-strong-on-accent-tint": "#697f9a"
    },
-   "indigo": {
+   "uni": {
     "color-bg": "#262b36",
     "color-panel": "#303540",
     "color-item": "#404550",
@@ -1316,7 +1321,7 @@ const SUISOU = {
     "line-weak-on-accent-tint": "#756483",
     "line-strong-on-accent-tint": "#857792"
    },
-   "magenta": {
+   "la-mer": {
     "color-bg": "#262b36",
     "color-panel": "#303540",
     "color-item": "#404550",

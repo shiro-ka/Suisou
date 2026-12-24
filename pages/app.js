@@ -66,6 +66,7 @@ const pickAccent = document.querySelector('.theme-accent');
 
 function setTheme(primary, accent) {
   if (!SUISOU.themes.some((t) => t.name === primary)) primary = SUISOU.default.theme;
+  accent = SUISOU.renamed[accent] ?? accent;
   if (!SUISOU.accents.some((a) => a.name === accent)) accent = SUISOU.default.accent;
   root.dataset.suisouTheme = `${primary} ${accent}`;
   pickPrimary.value = primary;

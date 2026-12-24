@@ -228,11 +228,11 @@ def main():
                     vals = vals or []
                     ts = [v for v in vals if v in THEME_NAMES]
                     as_ = [v for v in vals if v in ACCENT_NAMES]
-                    if len(ts) != 1 or len(as_) != 1 or len(vals) != 2:
+                    if len(ts) != 1 or len(as_) > 1 or len(vals) != len(ts) + len(as_):
                         got = raw if raw is not None else "（値なし）"
                         problems.append(
                             f"{rel}:{i}: theme の組が揃っていない … \"{got}\" "
-                            f"（水域1つ＋生き物1つを空白区切りで書く）")
+                            f"（水域1つと、生き物を1つまで空白区切りで書く）")
 
                 elif name == "data-suisou-layout":
                     vals = vals or []
