@@ -107,7 +107,7 @@
 }
 
 [data-suisou-theme~="hadal"]:is([data-suisou-theme~="aqua"], [data-suisou-theme~="blue"]),
-:where([data-suisou-theme~="hadal"]:not([data-suisou-theme~="clown"], [data-suisou-theme~="turtle"], [data-suisou-theme~="konbu"], [data-suisou-theme~="jelly"], [data-suisou-theme~="aqua"], [data-suisou-theme~="blue"], [data-suisou-theme~="uni"], [data-suisou-theme~="indigo"], [data-suisou-theme~="coral"], [data-suisou-theme~="la-mer"], [data-suisou-theme~="magenta"], [data-suisou-theme~="seal"])) {
+:where([data-suisou-theme="hadal"], [data-suisou-theme="hadal "], [data-suisou-theme=" hadal"], [data-suisou-theme=" hadal "]) {
   --suisou-color-accent: oklch(74.00% 0.1159 255);
   --suisou-color-accent-tint: oklch(36.00% 0.0550 255);
 }
@@ -153,7 +153,7 @@
 }
 
 [data-suisou-theme~="trench"]:is([data-suisou-theme~="aqua"], [data-suisou-theme~="blue"]),
-:where([data-suisou-theme~="trench"]:not([data-suisou-theme~="clown"], [data-suisou-theme~="turtle"], [data-suisou-theme~="konbu"], [data-suisou-theme~="jelly"], [data-suisou-theme~="aqua"], [data-suisou-theme~="blue"], [data-suisou-theme~="uni"], [data-suisou-theme~="indigo"], [data-suisou-theme~="coral"], [data-suisou-theme~="la-mer"], [data-suisou-theme~="magenta"], [data-suisou-theme~="seal"])) {
+:where([data-suisou-theme="trench"], [data-suisou-theme="trench "], [data-suisou-theme=" trench"], [data-suisou-theme=" trench "]) {
   --suisou-color-accent: oklch(74.00% 0.1159 255);
   --suisou-color-accent-tint: oklch(36.00% 0.0876 255);
 }
@@ -199,7 +199,7 @@
 }
 
 [data-suisou-theme~="fjord"]:is([data-suisou-theme~="aqua"], [data-suisou-theme~="blue"]),
-:where([data-suisou-theme~="fjord"]:not([data-suisou-theme~="clown"], [data-suisou-theme~="turtle"], [data-suisou-theme~="konbu"], [data-suisou-theme~="jelly"], [data-suisou-theme~="aqua"], [data-suisou-theme~="blue"], [data-suisou-theme~="uni"], [data-suisou-theme~="indigo"], [data-suisou-theme~="coral"], [data-suisou-theme~="la-mer"], [data-suisou-theme~="magenta"], [data-suisou-theme~="seal"])) {
+:where([data-suisou-theme="fjord"], [data-suisou-theme="fjord "], [data-suisou-theme=" fjord"], [data-suisou-theme=" fjord "]) {
   --suisou-color-accent: oklch(74.00% 0.1159 255);
   --suisou-color-accent-tint: oklch(34.50% 0.0806 255);
 }
@@ -245,7 +245,7 @@
 }
 
 [data-suisou-theme~="shoal"]:is([data-suisou-theme~="aqua"], [data-suisou-theme~="blue"]),
-:where([data-suisou-theme~="shoal"]:not([data-suisou-theme~="clown"], [data-suisou-theme~="turtle"], [data-suisou-theme~="konbu"], [data-suisou-theme~="jelly"], [data-suisou-theme~="aqua"], [data-suisou-theme~="blue"], [data-suisou-theme~="uni"], [data-suisou-theme~="indigo"], [data-suisou-theme~="coral"], [data-suisou-theme~="la-mer"], [data-suisou-theme~="magenta"], [data-suisou-theme~="seal"])) {
+:where([data-suisou-theme="shoal"], [data-suisou-theme="shoal "], [data-suisou-theme=" shoal"], [data-suisou-theme=" shoal "]) {
   --suisou-color-accent: oklch(80.00% 0.0615 255);
   --suisou-color-accent-tint: oklch(44.00% 0.0696 255);
 }

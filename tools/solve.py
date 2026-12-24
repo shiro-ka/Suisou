@@ -375,14 +375,14 @@ def write_css(data):
         any_tokens = next(iter(t["accents"].values()))["tokens"]
         L += theme_block(t, any_tokens)
         L.append("")
-    every = ", ".join(f'[data-suisou-theme~="{n}"]' for an, _ in ACCENTS for n in accent_names(an))
     for t in data["themes"]:
         for an, a in t["accents"].items():
             if not a["available"]:
                 continue
             sel = f'[data-suisou-theme~="{t["name"]}"]{accent_attr(an)}'
             if an == DEFAULT_ACCENT:
-                sel += f',\n:where([data-suisou-theme~="{t["name"]}"]:not({every}))'
+                only = ", ".join(f'[data-suisou-theme="{v}"]' for v in (t["name"], t["name"] + " ", " " + t["name"], " " + t["name"] + " "))
+                sel += f",\n:where({only})"
             L += css_block(sel, ACCENT_TOKENS, a["tokens"])
             L.append("")
     t = next(x for x in data["themes"] if x["name"] == DEFAULT_THEME)
