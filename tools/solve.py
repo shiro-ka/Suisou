@@ -103,7 +103,7 @@ THEMES = [
 ACCENTS = [("clown",55),("turtle",122),("konbu",188),("jelly",212),("aqua",255),
            ("uni",282),("coral",308),("la-mer",332),("seal",355)]
 RENAMED = {"blue": "aqua", "indigo": "uni", "magenta": "la-mer"}
-OLD_NAMES_IN_CSS = True
+OLD_NAMES_IN_CSS = False
 
 FLOOR = {"selected":0.055, "semantic":0.055, "textNote":0.08, "tintHue":0.05}
 SEM_OFFSET = 0.15
