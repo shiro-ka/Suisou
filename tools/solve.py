@@ -145,6 +145,20 @@ PAIRS = [
     ("color-accent","color-accent-tint",3.0),
     ("color-text","hover-on-accent-tint",4.5),
     ("color-text","hover-on-tint",4.5),
+    ("color-text","field-on-bg",4.5),
+    ("color-text","field-on-panel",4.5),
+    ("color-text","field-on-item",4.5),
+    ("color-text-note","color-bg",4.5),
+    ("color-text-note","color-panel",4.5),
+    ("color-text-note","color-item",4.5),
+    ("color-text-note","hover-on-panel",4.5),
+    ("color-text-note","hover-on-item",4.5),
+    ("color-text-note","color-tint",4.5),
+    ("color-text-note","color-accent-tint",4.5),
+    ("color-text-control","color-item",4.5),
+    ("color-text-control","hover-on-item",4.5),
+    ("color-text-control","color-tint",4.5),
+    ("color-text-control","color-accent-tint",4.5),
 ]
 
 def ladder(t):
@@ -244,6 +258,9 @@ def accent_issues(t, acc_name, acc_h):
 
 def pair_results(t, acc_name, acc_h):
     k = tokens(t, acc_name, acc_h)
+    top, alpha = SHARED["color-field"]
+    for st in ("bg", *SURFACES):
+        k[f"field-on-{st}"] = over(top, alpha, k[f"color-{st}"])
     rows = []
     for a, b, need in PAIRS:
         if k.get(a) is None or k.get(b) is None:
