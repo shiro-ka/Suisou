@@ -34,6 +34,7 @@
   font-family: var(--suisou-font);
   font-size: var(--suisou-fs-14);
   line-height: calc(20 / 14);
+  line-break: strict;
   overflow-wrap: break-word;
   background: var(--suisou-color-bg);
   color: var(--suisou-color-text);
