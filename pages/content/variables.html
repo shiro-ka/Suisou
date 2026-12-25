@@ -6,8 +6,8 @@
         <thead><tr><th>Variable</th><th>Color</th><th>Function</th><th>CSS</th></tr></thead>
         <tbody>
           <tr><td><code>--suisou-color-hover</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-hover)"></span></td><td>マウスを乗せたときに重ねる灰色。明るさ 55% を不透明度 10% で重ねる</td><td data-css-uses="color-hover"></td></tr>
-          <tr><td><code>--suisou-color-line-weak</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-line-weak)"></span></td><td>弱い線。白を不透明度 15% で重ねる。<code>data-suisou-item</code> の枠、区切り線、typeset の表の罫線</td><td data-css-uses="color-line-weak"></td></tr>
-          <tr><td><code>--suisou-color-line-strong</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-line-strong)"></span></td><td>強い線。白を不透明度 25% で重ねる。入力欄・チェックボックス・outline のボタンの枠、tray の境目、スクロールバー</td><td data-css-uses="color-line-strong"></td></tr>
+          <tr><td><code>--suisou-color-line-weak</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-line-weak)"></span></td><td>弱い線。白を不透明度 15% で重ねる。<code>data-suisou-item</code> と tray の枠、区切り線、typeset の表の罫線</td><td data-css-uses="color-line-weak"></td></tr>
+          <tr><td><code>--suisou-color-line-strong</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-line-strong)"></span></td><td>強い線。白を不透明度 25% で重ねる。入力欄・チェックボックス・outline のボタンの枠、drawer の境目、スクロールバー</td><td data-css-uses="color-line-strong"></td></tr>
           <tr><td><code>--suisou-color-field</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-field)"></span></td><td>入力欄と field の背景。白を不透明度 7% で重ねて、置いた場所より 1 段明るくする</td><td data-css-uses="color-field"></td></tr>
           <tr><td><code>--suisou-color-backdrop</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-backdrop)"></span></td><td><code>&lt;dialog&gt;</code> とドロワーの後ろに敷く幕。黒を不透明度 72% で重ねる</td><td data-css-uses="color-backdrop"></td></tr>
         </tbody>
@@ -16,9 +16,9 @@
       <table>
         <thead><tr><th>Variable</th><th>Function</th><th>CSS</th></tr></thead>
         <tbody>
-          <tr><td><code>--suisou-gray-hue</code></td><td>テーマの灰色の色相。bg・panel・item・tint と、文字の 3 色に使う</td><td data-css-uses="gray-hue"></td></tr>
+          <tr><td><code>--suisou-gray-hue</code></td><td>テーマの灰色の色相。bg・panel・item・tint と、文字の 4 色に使う</td><td data-css-uses="gray-hue"></td></tr>
           <tr><td><code>--suisou-gray-chroma</code></td><td>bg・panel・item・tint の彩度</td><td data-css-uses="gray-chroma"></td></tr>
-          <tr><td><code>--suisou-text-chroma</code></td><td>text・text-note・text-disabled の彩度</td><td data-css-uses="text-chroma"></td></tr>
+          <tr><td><code>--suisou-text-chroma</code></td><td>text・text-note・text-control・text-disabled の彩度</td><td data-css-uses="text-chroma"></td></tr>
         </tbody>
       </table>
       <table>
@@ -26,7 +26,7 @@
         <tbody>
           <tr><td><code>--suisou-color-bg</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-bg)"></span></td><td><code>data-suisou-body</code> の背景。チェックボックスとラジオボタンの印の色</td><td data-css-uses="color-bg"></td></tr>
           <tr><td><code>--suisou-color-panel</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-panel)"></span></td><td>tray と、ドロワーになったメニューの背景</td><td data-css-uses="color-panel"></td></tr>
-          <tr><td><code>--suisou-color-item</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-item)"></span></td><td><code>data-suisou-item</code>、circle・square の背景。typeset の <code>code</code> の地、loading の溝</td><td data-css-uses="color-item"></td></tr>
+          <tr><td><code>--suisou-color-item</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-item)"></span></td><td><code>data-suisou-item</code>、circle・square の背景。typeset の <code>code</code> の地、loading の <code>window fill</code> の中</td><td data-css-uses="color-item"></td></tr>
           <tr><td><code>--suisou-color-tint</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-tint)"></span></td><td>ボタンを押している間と、<code>aria-pressed="true"</code> <code>aria-current</code> のボタンの背景</td><td data-css-uses="color-tint"></td></tr>
           <tr><td><code>--suisou-color-text</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-text)"></span></td><td>本文の文字。マウスを乗せたボタン、押されたボタン、notice の文字</td><td data-css-uses="color-text"></td></tr>
           <tr><td><code>--suisou-color-text-control</code></td><td><span data-suisou-item="square small" style="background: var(--suisou-color-text-control)"></span></td><td>ボタンの文字</td><td data-css-uses="color-text-control"></td></tr>
@@ -127,7 +127,7 @@
         <thead><tr><th>Variable</th><th>Function</th><th>CSS</th></tr></thead>
         <tbody>
           <tr><td><code>--suisou-bd-style</code></td><td>枠の線の種類。<code>bd-dash</code> を付けると <code>dashed</code> が入る。無いときは <code>solid</code></td><td data-css-uses="bd-style"></td></tr>
-          <tr><td><code>--suisou-type-size</code></td><td>文字の大きさ。<code>fs-12</code> <code>fs-14</code> <code>fs-16</code> を付けるとその値が入る。<code>typeset</code> の既定は <code>fs-14</code> の値</td><td data-css-uses="type-size"></td></tr>
+          <tr><td><code>--suisou-type-size</code></td><td>文字の大きさ。<code>fs-12</code> <code>fs-14</code> <code>fs-16</code> <code>fs-20</code> <code>fs-24</code> <code>fs-28</code> <code>fs-32</code> を付けるとその値が入る。<code>typeset</code> の既定は <code>fs-14</code> の値</td><td data-css-uses="type-size"></td></tr>
           <tr><td><code>--suisou-type-lh</code></td><td>行の高さ。<code>type-size</code> と一緒に入る。<code>typeset</code> はこれに 0.25rem を足す</td><td data-css-uses="type-lh"></td></tr>
           <tr><td><code>--suisou-loading-a</code></td><td>loading の円の角度。アニメーションが 2 秒で 0deg から 360deg まで動かす</td><td data-css-uses="loading-a"></td></tr>
           <tr><td><code>--suisou-drawer-hidden</code></td><td>閉じた drawer と shell のメニューの位置。<code>right</code> <code>left</code> <code>top</code> <code>bottom</code> で隠れる向きが入る</td><td data-css-uses="drawer-hidden"></td></tr>
