@@ -274,7 +274,10 @@
 [data-suisou-text~="typeset"] :where(table) :where(th, td) {
   vertical-align: top;
   padding: var(--suisou-space-1) var(--suisou-space-2);
-  border-bottom: 1px var(--suisou-bd-style, solid) var(--suisou-color-line-weak);
+}
+
+[data-suisou-text~="typeset"] :where(table) :where(:is(tbody, tfoot) > tr + tr, :is(tbody, tfoot) + :is(tbody, tfoot) > tr:first-child) > :where(th, td) {
+  border-top: 1px var(--suisou-bd-style, solid) var(--suisou-color-line-weak);
 }
 
 [data-suisou-text~="typeset"] :where(table) :where(th) {
@@ -284,11 +287,9 @@
 [data-suisou-text~="typeset"] :where(table) :where(th:not([align])) { text-align: start; }
 
 [data-suisou-text~="typeset"] :where(table) :where(thead th) {
-  border-bottom: 0;
   background: var(--suisou-color-item);
 }
 
 [data-suisou-text~="typeset"] :where(table) :where(thead th:first-child) { border-start-start-radius: var(--suisou-radius); }
 [data-suisou-text~="typeset"] :where(table) :where(thead th:last-child) { border-start-end-radius: var(--suisou-radius); }
 
-[data-suisou-text~="typeset"] :where(table > :last-child > tr:last-child) > :where(th, td) { border-bottom: 0; }
