@@ -52,7 +52,7 @@ svg:is([data-suisou-text~="fs-12"], [data-suisou-text~="fs-14"], [data-suisou-te
   transition: color var(--suisou-duration-fast) var(--suisou-ease);
 }
 
-[data-suisou-text~="link"]:hover {
+[data-suisou-text~="link"]:hover:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--suisou-color-accent);
 }
 

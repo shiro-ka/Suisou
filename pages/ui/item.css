@@ -41,6 +41,7 @@
   align-items: baseline;
   gap: var(--suisou-space-2);
 }
+:where([data-suisou-item~="media-content"] header > *) { max-width: 100%; }
 :where([data-suisou-item~="media-content"] header > :first-child) {
   font-size: var(--suisou-fs-14);
   line-height: var(--suisou-lh-14);
@@ -54,7 +55,7 @@
 :where(a, button)[data-suisou-item~="media"] [data-suisou-item~="media-content"] > :where(:first-child) {
   transition: color var(--suisou-duration-fast) var(--suisou-ease);
 }
-:where(a, button)[data-suisou-item~="media"]:where(:hover) [data-suisou-item~="media-content"] > :where(:first-child) {
+:where(a, button)[data-suisou-item~="media"]:where(:hover:not(:disabled, [aria-disabled="true"])) [data-suisou-item~="media-content"] > :where(:first-child) {
   color: var(--suisou-color-accent);
 }
 
@@ -82,7 +83,7 @@
   outline-offset: 2px;
 }
 [data-suisou-item~="field"] > :where(button, [data-suisou-button]) { border: 0; border-radius: 0; }
-[data-suisou-item~="field"] > :where(button):focus-visible { outline-offset: -2px; }
+[data-suisou-item~="field"] > :where(button, [data-suisou-button]):focus-visible { outline-offset: -2px; }
 [data-suisou-item~="field"]:where(:has(> :is(input, textarea, select)[aria-invalid="true"])) { border-color: var(--suisou-color-error); }
 [data-suisou-item~="field"]:where(:has(> :is(input, textarea, select):is(:disabled, [aria-disabled="true"]))) {
   border-color: var(--suisou-color-line-weak);
