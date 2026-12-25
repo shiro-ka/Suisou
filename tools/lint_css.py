@@ -120,7 +120,7 @@ def css_problems(css, rel, base, defined, whole=True):
             out.append(f"{rel}:{line_at(css, i, base)}: 閉じない {ch}")
         for m in re.finditer(r"@import\b", css):
             if "{" in css[:m.start()]:
-                out.append(f"{rel}:{line_at(css, m.start(), base)}: 規則のあとの @import(効かない)")
+                out.append(f"{rel}:{line_at(css, m.start(), base)}: 規則のあとの @import(読み込まれない)")
     for m in COLOR_FN.finditer(css):
         out.append(f"{rel}:{line_at(css, m.start(), base)}: 色の直書き … {' '.join(m.group(0).split())}")
     for m in COLOR_PROP.finditer(css):
@@ -303,7 +303,7 @@ def tag_problems(line, tag, attrs, rel, defined):
             if len(ts) != 1 or len(as_) > 1 or len(vals) != len(ts) + len(as_):
                 got = raw if raw is not None else "（値なし）"
                 out.append(
-                    f"{rel}:{line}: theme の組が揃っていない … \"{got}\" "
+                    f"{rel}:{line}: theme の組み合わせが揃っていない … \"{got}\" "
                     f"（水域1つと、生き物を1つまで空白区切りで書く）")
 
         elif name == "data-suisou-layout":
