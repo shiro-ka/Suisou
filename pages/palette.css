@@ -24,6 +24,8 @@
   --suisou-color-error-tint: oklch(36.00% 0.0700 15);
   --suisou-color-warning-tint: oklch(36.00% 0.0500 90);
   --suisou-color-success-tint: oklch(36.00% 0.0500 155);
+  --suisou-color-accent: oklch(74.00% 0.1159 255);
+  --suisou-color-accent-tint: oklch(36.00% 0.0550 255);
 }
 
 [data-suisou-theme~="trench"] {
@@ -44,6 +46,8 @@
   --suisou-color-error-tint: oklch(36.00% 0.0700 15);
   --suisou-color-warning-tint: oklch(36.00% 0.0500 90);
   --suisou-color-success-tint: oklch(36.00% 0.0500 155);
+  --suisou-color-accent: oklch(74.00% 0.1159 255);
+  --suisou-color-accent-tint: oklch(36.00% 0.0876 255);
 }
 
 [data-suisou-theme~="fjord"] {
@@ -64,6 +68,8 @@
   --suisou-color-error-tint: oklch(34.50% 0.0700 15);
   --suisou-color-warning-tint: oklch(34.50% 0.0500 90);
   --suisou-color-success-tint: oklch(34.50% 0.0500 155);
+  --suisou-color-accent: oklch(74.00% 0.1159 255);
+  --suisou-color-accent-tint: oklch(34.50% 0.0806 255);
 }
 
 [data-suisou-theme~="shoal"] {
@@ -84,6 +90,8 @@
   --suisou-color-error-tint: oklch(44.00% 0.0700 15);
   --suisou-color-warning-tint: oklch(44.00% 0.0500 90);
   --suisou-color-success-tint: oklch(44.00% 0.0500 155);
+  --suisou-color-accent: oklch(80.00% 0.0615 255);
+  --suisou-color-accent-tint: oklch(44.00% 0.0696 255);
 }
 
 [data-suisou-theme~="hadal"][data-suisou-theme~="clown"] {
@@ -104,12 +112,6 @@
 [data-suisou-theme~="hadal"][data-suisou-theme~="jelly"] {
   --suisou-color-accent: oklch(74.00% 0.1096 212);
   --suisou-color-accent-tint: oklch(36.00% 0.0513 212);
-}
-
-[data-suisou-theme~="hadal"][data-suisou-theme~="aqua"],
-:where([data-suisou-theme="hadal"], [data-suisou-theme="hadal "], [data-suisou-theme=" hadal"], [data-suisou-theme=" hadal "]) {
-  --suisou-color-accent: oklch(74.00% 0.1159 255);
-  --suisou-color-accent-tint: oklch(36.00% 0.0550 255);
 }
 
 [data-suisou-theme~="hadal"][data-suisou-theme~="uni"] {
@@ -152,12 +154,6 @@
   --suisou-color-accent-tint: oklch(36.00% 0.0579 212);
 }
 
-[data-suisou-theme~="trench"][data-suisou-theme~="aqua"],
-:where([data-suisou-theme="trench"], [data-suisou-theme="trench "], [data-suisou-theme=" trench"], [data-suisou-theme=" trench "]) {
-  --suisou-color-accent: oklch(74.00% 0.1159 255);
-  --suisou-color-accent-tint: oklch(36.00% 0.0876 255);
-}
-
 [data-suisou-theme~="trench"][data-suisou-theme~="uni"] {
   --suisou-color-accent: oklch(74.00% 0.1171 282);
   --suisou-color-accent-tint: oklch(36.00% 0.0884 282);
@@ -198,12 +194,6 @@
   --suisou-color-accent-tint: oklch(34.50% 0.0500 212);
 }
 
-[data-suisou-theme~="fjord"][data-suisou-theme~="aqua"],
-:where([data-suisou-theme="fjord"], [data-suisou-theme="fjord "], [data-suisou-theme=" fjord"], [data-suisou-theme=" fjord "]) {
-  --suisou-color-accent: oklch(74.00% 0.1159 255);
-  --suisou-color-accent-tint: oklch(34.50% 0.0806 255);
-}
-
 [data-suisou-theme~="fjord"][data-suisou-theme~="uni"] {
   --suisou-color-accent: oklch(74.00% 0.1171 282);
   --suisou-color-accent-tint: oklch(34.50% 0.0870 282);
@@ -242,12 +232,6 @@
 [data-suisou-theme~="shoal"][data-suisou-theme~="jelly"] {
   --suisou-color-accent: oklch(80.00% 0.0837 212);
   --suisou-color-accent-tint: oklch(44.00% 0.0594 212);
-}
-
-[data-suisou-theme~="shoal"][data-suisou-theme~="aqua"],
-:where([data-suisou-theme="shoal"], [data-suisou-theme="shoal "], [data-suisou-theme=" shoal"], [data-suisou-theme=" shoal "]) {
-  --suisou-color-accent: oklch(80.00% 0.0615 255);
-  --suisou-color-accent-tint: oklch(44.00% 0.0696 255);
 }
 
 [data-suisou-theme~="shoal"][data-suisou-theme~="uni"] {

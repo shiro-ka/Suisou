@@ -369,17 +369,17 @@ def css_text(data):
          "}", ""]
     for t in data["themes"]:
         any_tokens = next(iter(t["accents"].values()))["tokens"]
-        L += theme_block(t, any_tokens)
+        B = theme_block(t, any_tokens)
+        fallback = t["accents"].get(DEFAULT_ACCENT)
+        if fallback and fallback["available"]:
+            B[-1:-1] = css_block("", ACCENT_TOKENS, fallback["tokens"])[1:-1]
+        L += B
         L.append("")
     for t in data["themes"]:
         for an, a in t["accents"].items():
-            if not a["available"]:
+            if not a["available"] or an == DEFAULT_ACCENT:
                 continue
-            sel = f'[data-suisou-theme~="{t["name"]}"]{accent_attr(an)}'
-            if an == DEFAULT_ACCENT:
-                only = ", ".join(f'[data-suisou-theme="{v}"]' for v in (t["name"], t["name"] + " ", " " + t["name"], " " + t["name"] + " "))
-                sel += f",\n:where({only})"
-            L += css_block(sel, ACCENT_TOKENS, a["tokens"])
+            L += css_block(f'[data-suisou-theme~="{t["name"]}"]{accent_attr(an)}', ACCENT_TOKENS, a["tokens"])
             L.append("")
     t = next(x for x in data["themes"] if x["name"] == DEFAULT_THEME)
     B = theme_block(t, t["accents"][DEFAULT_ACCENT]["tokens"])
