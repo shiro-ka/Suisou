@@ -382,7 +382,8 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
 @media (forced-colors: active) {
   :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::before,
   :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::after { display: none; }
-  :where([data-suisou-body] progress:indeterminate) { color: Highlight; forced-color-adjust: none; }
+  :where([data-suisou-body] progress), progress[data-suisou] { color: Highlight; }
+  :where([data-suisou-body] progress:indeterminate) { forced-color-adjust: none; --suisou-color-line-weak: GrayText; }
   :where([data-suisou-body] progress:not(:indeterminate)) {
     forced-color-adjust: none;
     background: Canvas;
