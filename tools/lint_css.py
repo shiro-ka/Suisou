@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-import os, re, sys
+import html, os, re, sys
 from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -157,6 +157,19 @@ class Page(HTMLParser):
         self.tags, self.codes, self.styles = [], [], []
         self.stack, self.shell, self.kids = [], None, []
         self.in_code = self.in_style = 0
+        self.top, self.open = [], []
+
+    def feed(self, data):
+        self.text = data
+        self.starts = [0] + [m.end() for m in re.finditer("\n", data)]
+        super().feed(data)
+
+    def source_at(self):
+        line, col = self.getpos()
+        return self.starts[line - 1] + col
+
+    def close_node(self, end):
+        self.open.pop()["end"] = end
 
     def at(self):
         return self.base + self.getpos()[0] - 1
@@ -164,16 +177,21 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if self.stack and self.stack[-1] == "p" and tag in CLOSES_P:
             self.stack.pop()
+            self.close_node(self.source_at())
         if self.stack and self.stack[-1] in SELF_CLOSING.get(tag, ()):
             self.stack.pop()
-        self.record(tag, attrs)
-        if tag not in VOID_TAGS:
+            self.close_node(self.source_at())
+        node = self.record(tag, attrs)
+        if tag in VOID_TAGS:
+            node["end"] = self.source_at() + len(self.get_starttag_text())
+        else:
+            self.open.append(node)
             self.stack.append(tag)
             self.in_code += tag == "code"
             self.in_style += tag == "style"
 
     def handle_startendtag(self, tag, attrs):
-        self.record(tag, attrs)
+        self.record(tag, attrs)["end"] = self.source_at() + len(self.get_starttag_text())
 
     def record(self, tag, attrs):
         line = self.at()
@@ -182,11 +200,17 @@ class Page(HTMLParser):
             self.kids.append((line, tag, dict(attrs)))
         if self.shell is None and "shell" in (dict(attrs).get("data-suisou-body") or "").split():
             self.shell = len(self.stack) + 1
+        node = {"tag": tag, "line": line, "start": self.source_at(), "end": None, "kids": []}
+        (self.open[-1]["kids"] if self.open else self.top).append(node)
+        return node
 
     def handle_endtag(self, tag):
         if tag in self.stack:
+            here = self.source_at()
+            close = re.match(r"</[^>]*>", self.text[here:])
             while self.stack:
                 top = self.stack.pop()
+                self.close_node(here + len(close.group(0)) if top == tag and close else here)
                 self.in_code -= top == "code"
                 self.in_style -= top == "style"
                 if top == tag:
@@ -213,6 +237,31 @@ def shell_problems(page, rel):
         else:
             seen[tag] = line
     return out
+
+SAMPLE_BREAKS = {"pre", "p", "hr", "h1", "h2", "h3", "h4", "h5", "h6"}
+
+def sample_text(x):
+    x = re.sub(r"<img\b[^>]*>", lambda m: re.sub(r"\s(src|width|height)=(\"[^\"]*\"|'[^']*')", "", m.group(0)), x)
+    return re.sub(r">\s+<", "><", " ".join(x.split()))
+
+def sample_problems(page, rel):
+    out, todo = [], [("", page.top)]
+    while todo:
+        parent, kids = todo.pop()
+        for i, node in enumerate(kids):
+            todo.append((node["tag"], node["kids"]))
+            if node["tag"] != "pre" or parent == "figure" or node["end"] is None:
+                continue
+            j = i
+            while j and kids[j - 1]["tag"] not in SAMPLE_BREAKS:
+                j -= 1
+            if j == i or kids[i - 1]["end"] is None:
+                continue
+            shown = sample_text(page.text[kids[j]["start"]:kids[i - 1]["end"]])
+            code = re.sub(r"^<pre[^>]*>\s*<code[^>]*>|</code>\s*</pre>$", "", page.text[node["start"]:node["end"]])
+            if shown not in sample_text(html.unescape(code)):
+                out.append(f"{rel}:{kids[j]['line']}: 見本の表示と直後のコードが違う … 表示の HTML がコードに無い")
+    return sorted(out, key=lambda x: int(x.split(":")[1]))
 
 def number_groups(vals):
     groups = {}
@@ -330,7 +379,7 @@ def html_problems(text, rel, defined):
     page = Page()
     page.feed(text)
     page.close()
-    out = shell_problems(page, rel)
+    out = shell_problems(page, rel) + sample_problems(page, rel)
     for line, tag, attrs in page.tags:
         out += tag_problems(line, tag, attrs, rel, defined)
     for line, css in page.styles:
