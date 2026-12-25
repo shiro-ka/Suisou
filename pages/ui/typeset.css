@@ -28,7 +28,7 @@
 [data-suisou-text~="typeset"] :where(strong, b) { font-weight: 700; }
 
 [data-suisou-text~="typeset"] > :where(* + :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, blockquote, table, figure, hr, div, section, article, aside, details, img, video, picture, iframe, audio)) { margin-block-start: var(--suisou-space-2); }
-[data-suisou-text~="typeset"] :where(:is(div:not([data-suisou-layout], [data-suisou-tray], [data-suisou-item]), section, article, li, dd, blockquote) > * + :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, blockquote, table, figure, hr, div, section, article, aside, details, img, video, picture, iframe, audio)) { margin-block-start: var(--suisou-space-2); }
+[data-suisou-text~="typeset"] :where(:is(div:not([data-suisou-layout], [data-suisou-item~="media"], [data-suisou-item~="media-figure"], [data-suisou-item~="media-content"], [data-suisou-item~="field"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="tag"]), section, article, li, dd, blockquote) > * + :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, blockquote, table, figure, hr, div, section, article, aside, details, img, video, picture, iframe, audio)) { margin-block-start: var(--suisou-space-2); }
 [data-suisou-text~="typeset"] > :where(* + :is(table, blockquote, pre, figure, img, video, picture, iframe, details), :is(table, blockquote, pre, figure, img, video, picture, iframe, details) + :is(p, ul, ol, dl, pre, blockquote, table, figure, div, section, article, aside, details, img, video, picture, iframe)) { margin-block-start: var(--suisou-space-4); }
 
 [data-suisou-text~="typeset"] > :where(* + :is(h1, h2, h3, h4, h5, h6)) {
@@ -46,7 +46,7 @@
 [data-suisou-text~="typeset"] > :where(hr),
 [data-suisou-text~="typeset"] > :where(hr + :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, blockquote, table, figure, hr, div, section, article, aside, details, img, video, picture, iframe, audio)) { margin-block-start: var(--suisou-space-3); }
 
-[data-suisou-text~="typeset"] :where(:is(img, video):not([data-suisou-item], [data-suisou-item] *)) {
+[data-suisou-text~="typeset"] :where(:is(img, video):not([data-suisou-item], [data-suisou-item] > *, [data-suisou-item] > picture > *)) {
   display: block;
   width: auto;
   max-width: min(100%, 40rem);
@@ -124,11 +124,17 @@
 [data-suisou-text~="typeset"] :where(code) {
   font-family: var(--suisou-font-mono);
   font-size: 0.9em;
-  white-space: nowrap;
   background: var(--suisou-color-item);
   border-radius: var(--suisou-radius-small);
   padding: 0 var(--suisou-space-1);
 }
+[data-suisou-text~="typeset"] :where(:not(pre) > code) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  vertical-align: bottom;
+}
+[data-suisou-text~="typeset"] :where(table) :where(code) { white-space: nowrap; }
 
 [data-suisou-text~="typeset"] :where(pre) {
   font-family: var(--suisou-font-mono);
@@ -272,7 +278,6 @@
 [data-suisou-text~="typeset"] :where(table) :where(th) {
   color: var(--suisou-color-text-note);
   font-weight: 700;
-  white-space: nowrap;
 }
 [data-suisou-text~="typeset"] :where(table) :where(th:not([align])) { text-align: start; }
 
