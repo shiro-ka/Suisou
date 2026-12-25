@@ -102,3 +102,7 @@ dialog:where([data-suisou-body] *):not([open], :popover-open) { display: none; }
 @media (width <  768px)  { [popover][data-suisou-tray~="drawer"][data-suisou-tray~="s:dock"]:not(:popover-open) { display: none; } }
 @media (width <  1024px) { [popover][data-suisou-tray~="drawer"][data-suisou-tray~="m:dock"]:not(:popover-open) { display: none; } }
 @media (width <  1280px) { [popover][data-suisou-tray~="drawer"][data-suisou-tray~="l:dock"]:not(:popover-open) { display: none; } }
+
+@media print {
+  [data-suisou~="scroll-y"], [data-suisou~="scroll-x"], [data-suisou~="s:scroll-y"], [data-suisou~="s:scroll-x"], [data-suisou~="m:scroll-y"], [data-suisou~="m:scroll-x"], [data-suisou~="l:scroll-y"], [data-suisou~="l:scroll-x"] { overflow: visible; }
+}

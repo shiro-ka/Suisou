@@ -8,11 +8,13 @@
 }
 :where([data-suisou-tray=""], [data-suisou-tray="link"]) { background: var(--suisou-color-panel); }
 :where(a[data-suisou-tray="link"]) { display: block; }
+:where(button[data-suisou-tray]) { text-align: start; }
+[data-suisou-tray="link"] { text-decoration: none; }
 [data-suisou-tray="link"]:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background-image: linear-gradient(var(--suisou-color-hover), var(--suisou-color-hover));
 }
 :where([data-suisou-tray="link"]:has([data-suisou-tray="stretch"])) { position: relative; }
-[data-suisou-tray="stretch"]::after {
+[data-suisou-tray="link"] [data-suisou-tray="stretch"]::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -26,7 +28,7 @@
   outline: 2px solid var(--suisou-color-accent);
   outline-offset: 2px;
 }
-[data-suisou-tray="stretch"]:focus-visible { outline: none; }
+[data-suisou-tray="link"] [data-suisou-tray="stretch"]:focus-visible { outline: none; }
 :where(:is([data-suisou-tray=""], [data-suisou-tray="link"]):has(> [data-suisou-tray="bleed"])) { overflow: clip; }
 :where(:is(dialog, [popover]):is([data-suisou-tray=""], [data-suisou-tray="link"]):has(> [data-suisou-tray="bleed"])) { overflow: hidden auto; }
 :is([data-suisou-tray=""], [data-suisou-tray="link"]) > [data-suisou-tray="bleed"] {
@@ -39,7 +41,6 @@
 :is([data-suisou-tray=""], [data-suisou-tray="link"]) > [data-suisou-tray="bleed"]:last-child { margin-block-end: calc(-1 * var(--suisou-space-2)); }
 :is([data-suisou-tray=""], [data-suisou-tray="link"]) > [data-suisou-tray="bleed"]:first-child:not(:last-child) { margin-block-end: var(--suisou-space-2); }
 :is([data-suisou-tray=""], [data-suisou-tray="link"]) > [data-suisou-tray="bleed"]:last-child:not(:first-child) { margin-block-start: var(--suisou-space-2); }
-:where(dialog)[data-suisou-tray]::backdrop { background: var(--suisou-color-backdrop); }
 :where(dialog, [popover])[data-suisou-tray] { color: var(--suisou-color-text); }
 
 :where(dialog)[data-suisou-tray] {
@@ -58,17 +59,18 @@
   }
 }
 
-:where(dialog)[data-suisou-tray]::backdrop {
+:is(:where(dialog)[data-suisou-tray], :where([popover])[data-suisou-tray~="drawer"])::backdrop {
+  background: var(--suisou-color-backdrop);
   opacity: 0;
   transition: opacity var(--suisou-duration-fast) var(--suisou-ease),
               display var(--suisou-duration-fast) allow-discrete,
               overlay var(--suisou-duration-fast) allow-discrete;
 }
-:where(dialog)[data-suisou-tray]:where(:popover-open, [open])::backdrop {
+:is(:where(dialog)[data-suisou-tray]:where(:popover-open, [open]), :where([popover])[data-suisou-tray~="drawer"]:where(:popover-open))::backdrop {
   opacity: 1;
 }
 @starting-style {
-  :where(dialog)[data-suisou-tray]:where(:popover-open, [open])::backdrop {
+  :is(:where(dialog)[data-suisou-tray]:where(:popover-open, [open]), :where([popover])[data-suisou-tray~="drawer"]:where(:popover-open))::backdrop {
     opacity: 0;
   }
 }
@@ -103,7 +105,7 @@
 :where([popover])[data-suisou-tray~="drawer"]:where([data-suisou-tray~="top"]) {
   --suisou-drawer-hidden: 0 -100%;
   inset: 0 0 auto 0;
-  width: 100dvw;
+  width: auto;
   max-width: none;
   max-height: min(var(--suisou-size-drawer, 20rem), 90vh);
   border-bottom: 1px var(--suisou-bd-style, solid) var(--suisou-color-line-strong);
@@ -111,7 +113,7 @@
 :where([popover])[data-suisou-tray~="drawer"]:where([data-suisou-tray~="bottom"]) {
   --suisou-drawer-hidden: 0 100%;
   inset: auto 0 0 0;
-  width: 100dvw;
+  width: auto;
   max-width: none;
   max-height: min(var(--suisou-size-drawer, 20rem), 90vh);
   border-top: 1px var(--suisou-bd-style, solid) var(--suisou-color-line-strong);
@@ -176,23 +178,8 @@
   }
   :where([popover][data-suisou-tray~="drawer"]:not(:popover-open))[data-suisou-tray~="l:dock"] { padding: 0; }
 }
-:where([popover])[data-suisou-tray~="drawer"]::backdrop {
-  background: var(--suisou-color-backdrop);
-  opacity: 0;
-  transition: opacity var(--suisou-duration-fast) var(--suisou-ease),
-              display var(--suisou-duration-fast) allow-discrete,
-              overlay var(--suisou-duration-fast) allow-discrete;
-}
-:where([popover])[data-suisou-tray~="drawer"]:popover-open::backdrop {
-  opacity: 1;
-}
-@starting-style {
-  :where([popover])[data-suisou-tray~="drawer"]:popover-open::backdrop {
-    opacity: 0;
-  }
-}
 :where(body:has([popover][data-suisou-tray~="drawer"]:popover-open)) { pointer-events: none; }
-:where(body:has([popover][data-suisou-tray~="drawer"]:popover-open) [popover]:popover-open) { pointer-events: auto; }
+:where(body:has([popover][data-suisou-tray~="drawer"]:popover-open) :is([popover]:popover-open, dialog[open])) { pointer-events: auto; }
 
 :where([popover])[data-suisou-tray~="popup"] {
   inset: auto;
@@ -223,4 +210,7 @@
     opacity: 0;
     scale: .95;
   }
+}
+@media print {
+  [data-suisou-tray~="drawer"]:not(:popover-open):is([data-suisou-tray~="s:dock"], [data-suisou-tray~="m:dock"], [data-suisou-tray~="l:dock"]) { position: static; max-height: none; overflow: visible; }
 }

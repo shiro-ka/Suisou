@@ -1,4 +1,4 @@
-:where([data-suisou-body], [data-suisou-body] *, [data-suisou-body] *::before, [data-suisou-body] *::after) {
+:where([data-suisou-body], [data-suisou-body] *) {
   box-sizing: border-box;
 }
 
@@ -11,6 +11,7 @@
 
 :where([data-suisou-body]) :where(ul, ol) {
   padding-inline-start: 0;
+  list-style: none;
 }
 
 :where([data-suisou-body]) :where(img, svg, video, canvas) {
