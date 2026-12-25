@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 
-import html, os, re, shutil, subprocess, sys, tempfile
+import hashlib, html, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, os.pardir))
 PAGES = os.path.join(ROOT, "pages")
 
 CURRENT = "v3"
-FROZEN = {"v2": "e61ce2d"}
+FROZEN = {"v2": ("e61ce2d", "e1a11b94fb5c21c7e95ee9cce472eb19607a9c8c3f578033c99bfc17187496f6")}
 
 def git(*args, **kw):
     return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, **kw)
@@ -29,6 +29,16 @@ def build(src, version):
         if os.path.isdir(d):
             return d
     raise Failed("bundle.py の出力が見つからない")
+
+def tree_hash(path):
+    h = hashlib.sha256()
+    for base, dirs, files in sorted(os.walk(path)):
+        dirs.sort()
+        for f in sorted(files):
+            full = os.path.join(base, f)
+            h.update(os.path.relpath(full, path).encode() + b"\0")
+            h.update(open(full, "rb").read())
+    return h.hexdigest()
 
 def build_at(sha, version, dest):
     tmp = tempfile.mkdtemp()
@@ -172,8 +182,11 @@ def assemble(site, head):
     copy_tracked(site)
     shutil.copytree(dist, os.path.join(site, CURRENT))
     fill_css(site)
-    for name, sha in FROZEN.items():
+    for name, (sha, want) in FROZEN.items():
         build_at(sha, sha, os.path.join(site, name))
+        got = tree_hash(os.path.join(site, name))
+        if got != want:
+            raise Failed(f"/{name}/ の中身が凍結したときと違う(sha256 {got})")
 
 def main():
     site = os.path.join(ROOT, "_site")
@@ -193,7 +206,7 @@ def main():
     os.rename(work, site)
 
     print(f"{site}: {head} → /{CURRENT}/")
-    print(f"凍結: {' '.join(f'/{n}/ ← {s}' for n, s in FROZEN.items())}")
+    print(f"凍結: {' '.join(f'/{n}/ ← {s}' for n, (s, _) in FROZEN.items())}")
 
 if __name__ == "__main__":
     main()
