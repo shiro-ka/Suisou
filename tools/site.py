@@ -12,14 +12,23 @@ FROZEN = {"v2": "e61ce2d"}
 def git(*args, **kw):
     return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, **kw)
 
+class Failed(Exception):
+    pass
+
+def run(cmd, cwd, env=None):
+    r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True)
+    if r.returncode:
+        raise Failed(f"{' '.join(cmd[1:] if cmd[0] == sys.executable else cmd)} が終了コード {r.returncode}\n{r.stdout}{r.stderr}".rstrip())
+    return r
+
 def build(src, version):
     env = dict(os.environ, SUISOU_VERSION=version)
-    subprocess.run([sys.executable, "tools/solve.py"], cwd=src, check=True, capture_output=True)
-    subprocess.run([sys.executable, "tools/bundle.py"], cwd=src, check=True, capture_output=True, env=env)
+    run([sys.executable, "tools/solve.py"], src)
+    run([sys.executable, "tools/bundle.py"], src, env)
     for d in (os.path.join(src, "pages", CURRENT), os.path.join(src, "pages", "dist"), os.path.join(src, "dist")):
         if os.path.isdir(d):
             return d
-    raise subprocess.CalledProcessError(1, "bundle.py")
+    raise Failed("bundle.py の出力が見つからない")
 
 def build_at(sha, version, dest):
     tmp = tempfile.mkdtemp()
@@ -27,11 +36,19 @@ def build_at(sha, version, dest):
         tar = git("archive", sha).stdout
         subprocess.run(["tar", "-x", "-C", tmp], input=tar, check=True)
         shutil.copytree(build(tmp, version), dest)
-        return True
-    except subprocess.CalledProcessError:
-        return False
+    except subprocess.CalledProcessError as e:
+        raise Failed(f"{sha} を取り出せない\n{(e.stderr or b'').decode(errors='replace')}".rstrip())
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+def copy_tracked(dest):
+    for rel in git("ls-files", "-z", "pages", text=True).stdout.split("\0"):
+        src = os.path.join(ROOT, rel)
+        if not rel or not os.path.isfile(src):
+            continue
+        out = os.path.join(dest, os.path.relpath(src, PAGES))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        shutil.copy2(src, out)
 
 CSS_BLOCK = re.compile(r'<pre><code data-css="([^"]+)"(?: data-css-only="([^"]+)")?></code></pre>')
 NESTED = ("@media", "@supports", "@container", "@starting-style", "@layer")
@@ -130,32 +147,52 @@ def fill_css(site):
         path = os.path.join(content, name)
         with open(path, encoding="utf-8") as f:
             page = f.read()
+        def must(text, m):
+            if not text:
+                raise Failed(f"content/{name}: {m.group(0)} に入れるものが無い")
+            return text
         def fill(m):
             css = "\n\n".join(open(os.path.join(site, src), encoding="utf-8").read().strip("\n") for src in m.group(1).split())
             if m.group(2):
                 css = pick(re.sub(r"/\*.*?\*/", "", css, flags=re.S), m.group(2).split()).strip("\n")
-            return "<pre><code>" + html.escape(css, quote=False) + "</code></pre>"
+            return "<pre><code>" + html.escape(must(css, m), quote=False) + "</code></pre>"
         filled = CSS_BLOCK.sub(fill, page)
-        filled = VALUE_CELL.sub(lambda m: "<td>" + value(site, m.group(1)) + "</td>", filled)
-        filled = USES_CELL.sub(lambda m: "<td>" + uses(site, m.group(1)) + "</td>", filled)
+        filled = VALUE_CELL.sub(lambda m: "<td>" + must(value(site, m.group(1)), m) + "</td>", filled)
+        filled = USES_CELL.sub(lambda m: "<td>" + must(uses(site, m.group(1)), m) + "</td>", filled)
+        left = re.search(r'data-css[\w-]*="[^"]*"', filled)
+        if left:
+            raise Failed(f"content/{name}: 埋められなかった … {left.group(0)}(書き方が CSS_BLOCK・VALUE_CELL・USES_CELL と違う)")
         if filled != page:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(filled)
 
-def main():
-    site = os.path.join(ROOT, "_site")
-    head = git("rev-parse", "--short=7", "HEAD", text=True).stdout.strip()
+def assemble(site, head):
+    run([sys.executable, "tools/lint_css.py"], ROOT)
     dist = build(ROOT, head)
-
-    shutil.rmtree(site, ignore_errors=True)
-    shutil.copytree(PAGES, site, ignore=lambda d, names: [CURRENT] if d == PAGES else [])
+    copy_tracked(site)
     shutil.copytree(dist, os.path.join(site, CURRENT))
     fill_css(site)
     for name, sha in FROZEN.items():
-        if not build_at(sha, sha, os.path.join(site, name)):
-            sys.exit(f"{name}（{sha}）を組めなかった")
+        build_at(sha, sha, os.path.join(site, name))
 
-    print(f"{site}: HEAD {head} → /{CURRENT}/")
+def main():
+    site = os.path.join(ROOT, "_site")
+    work = site + ".new"
+    head = git("rev-parse", "--short=7", "HEAD", text=True).stdout.strip()
+    if git("status", "--porcelain", "--untracked-files=no", text=True).stdout.strip():
+        head += "-dirty"
+
+    shutil.rmtree(work, ignore_errors=True)
+    try:
+        assemble(work, head)
+    except Failed as e:
+        shutil.rmtree(work, ignore_errors=True)
+        shutil.rmtree(site, ignore_errors=True)
+        sys.exit(f"組めなかった。_site は消した。\n{e}")
+    shutil.rmtree(site, ignore_errors=True)
+    os.rename(work, site)
+
+    print(f"{site}: {head} → /{CURRENT}/")
     print(f"凍結: {' '.join(f'/{n}/ ← {s}' for n, s in FROZEN.items())}")
 
 if __name__ == "__main__":

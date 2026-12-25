@@ -81,6 +81,7 @@
   [data-suisou~="l:scroll-x"] { overflow-x: auto; overflow-y: hidden; }
 }
 
+[data-suisou~="hidden"] { display: none; }
 @media (width <  768px)  { [data-suisou~="s>hidden"] { display: none; } }
 @media (width <  1024px) { [data-suisou~="m>hidden"] { display: none; } }
 @media (width <  1280px) { [data-suisou~="l>hidden"] { display: none; } }

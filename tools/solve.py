@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-import json, math, sys, os
+import argparse, json, math, sys, os
 
 def to_srgb(L, C, H):
     a = C * math.cos(math.radians(H)); b = C * math.sin(math.radians(H))
@@ -284,17 +284,13 @@ def solve():
                            for n, v in tk.items()},
                 "pairs": pair_results(t, an, ah),
             }
-            for g in block:
+            for g in block + bad:
                 out["failures"].append(f"{t['name']}/{an}: {g}")
             for r in pair_results(t, an, ah):
-
-                if not r["pass"] and not bad and not block:
+                if not r["pass"]:
                     out["failures"].append(
                         f"{t['name']}/{an}: {r['a']} on {r['b']} "
                         f"{r['value']}:1 < {r['need']}")
-            out.setdefault("notRecommended", [])
-            if bad and not block:
-                out["notRecommended"].append(f"{t['name']}/{an}: {bad[0]}")
         out["themes"].append(entry)
 
     out["hueCategoryRisk"] = [
@@ -366,7 +362,7 @@ def accent_attr(an):
         return f'[data-suisou-theme~="{an}"]'
     return ":is(" + ", ".join(f'[data-suisou-theme~="{n}"]' for n in names) + ")"
 
-def write_css(data):
+def css_text(data):
 
     L = ["[data-suisou-theme] {",
          *[f"  --suisou-{n}: {css_color(*SHARED[n])};" for n in SHARED_TOKENS],
@@ -393,14 +389,9 @@ def write_css(data):
           *css_block("", ACCENT_TOKENS, t["accents"][DEFAULT_ACCENT]["tokens"])[1:-1],
           "}", ""]
 
-    p = os.path.join(HERE, os.pardir, "pages", "palette.css")
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    p = os.path.normpath(p)
-    with open(p, "w", encoding="utf-8") as f:
-        f.write("\n".join(L) + "\n")
-    return p
+    return "\n".join(L) + "\n"
 
-def write_site_data(data):
+def site_data_text(data):
 
     out = {
         "themes": [{"name": t["name"], "ladder": t["ladder"],
@@ -420,13 +411,24 @@ def write_site_data(data):
                             for a, v in t["accents"].items()}
                 for t in data["themes"]},
     }
-    p = os.path.normpath(os.path.join(HERE, os.pardir, "pages", "suisou.data.js"))
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p, "w", encoding="utf-8") as f:
-        f.write("const SUISOU = ")
-        json.dump(out, f, ensure_ascii=False, indent=1)
-        f.write(";\n")
-    return p
+    return "const SUISOU = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n"
+
+OUTPUTS = {"palette.css": css_text, "suisou.data.js": site_data_text}
+
+def output_path(name):
+    return os.path.normpath(os.path.join(HERE, os.pardir, "pages", name))
+
+def stale_outputs(data):
+    stale = []
+    for name, make in OUTPUTS.items():
+        try:
+            with open(output_path(name), encoding="utf-8") as f:
+                if f.read() == make(data):
+                    continue
+        except FileNotFoundError:
+            pass
+        stale.append(name)
+    return stale
 
 def write_tables(data):
 
@@ -486,30 +488,30 @@ def write_tables(data):
     return "\n".join(L) + "\n"
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--tables", action="store_true")
+    args = ap.parse_args()
     data = solve()
-    if "--tables" in sys.argv:
+    if args.tables:
         sys.stdout.write(write_tables(data))
         sys.exit(0)
-    check_only = "--check" in sys.argv
-    n_ok = sum(1 for t in data["themes"] for v in t["accents"].values() if v["recommended"])
-    n_out = sum(1 for t in data["themes"] for v in t["accents"].values() if v["available"])
     n_all = len(data["themes"]) * len(ACCENTS)
-    print(f"themes {len(data['themes'])} / accent combos "
-          f"{n_out}/{n_all} 出力 ・ {n_ok}/{n_all} 推奨")
+    print(f"themes {len(data['themes'])} / accent combos {n_all}")
     if data["failures"]:
-        print(f"*** {len(data['failures'])} structural failures ***")
-        for f_ in data["failures"][:20]: print("  " + f_)
-    else:
-        print("structural failures: 0")
-    if data.get("notRecommended"):
-        print(f"not recommended: {len(data['notRecommended'])}")
-        for f_ in data["notRecommended"]: print("  ★ " + f_)
+        print(f"*** {len(data['failures'])} failures ***", file=sys.stderr)
+        for f_ in data["failures"]: print("  " + f_, file=sys.stderr)
+        sys.exit(1)
+    print("failures: 0")
     for t in data["themes"]:
-        ng = [a for a, v in t["accents"].items() if not v["recommended"]]
-        print(f"  {t['name']:9s} text-main L{t['textMainL']*100:.1f}  "
-              f"推奨 {len(ACCENTS)-len(ng)}/{len(ACCENTS)}"
-              + (f"  ★{', '.join(ng)}" if ng else ""))
-    if check_only:
-        sys.exit(1 if data["failures"] else 0)
-    print("wrote:", write_css(data))
-    print("wrote:", write_site_data(data))
+        print(f"  {t['name']:9s} text-main L{t['textMainL']*100:.1f}")
+    if args.check:
+        stale = stale_outputs(data)
+        if stale:
+            print("計算結果と違う: " + ", ".join(stale) + "(引数なしで solve.py を回す)", file=sys.stderr)
+            sys.exit(1)
+        sys.exit(0)
+    for name, make in OUTPUTS.items():
+        with open(output_path(name), "w", encoding="utf-8") as f:
+            f.write(make(data))
+        print("wrote:", output_path(name))
