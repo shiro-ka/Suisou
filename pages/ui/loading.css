@@ -316,7 +316,7 @@ progress:not(:indeterminate)[data-suisou-loading~="large"] { height: 1rem; }
 progress:not(:indeterminate)[data-suisou-loading~="simple"]::-webkit-progress-value { background: currentColor; animation: none; }
 progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar { background: currentColor; animation: none; }
 
-@property --suisou-loading-delay { syntax: "*"; inherits: false; }
+@property --suisou-loading-delay { syntax: "*"; inherits: true; }
 @keyframes suisou-loading-in { from { opacity: 0; } }
 @keyframes suisou-loading-rise-a { to { transform: translateY(-192px); } }
 @keyframes suisou-loading-rise-b { to { transform: translateY(-240px); } }
@@ -327,11 +327,11 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
   pointer-events: none;
   user-select: none;
   clip-path: inset(0 round var(--suisou-radius));
-  animation: suisou-loading-in 0.2s ease-out var(--suisou-loading-delay, 0.4s) both;
+  transition: color 0s var(--suisou-loading-delay, 0.4s);
 }
 [data-suisou-item~="circle"]:not(img)[aria-busy="true"] { clip-path: circle(50%); }
 :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]:focus-visible { outline-offset: -2px; }
-:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"] > * { visibility: hidden; }
+:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"] > * { visibility: hidden; transition: visibility 0s var(--suisou-loading-delay, 0.4s); }
 :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::before,
 :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::after {
   content: "";
@@ -351,7 +351,7 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
     radial-gradient(circle at 19px 148px, var(--suisou-color-tint) 1px, transparent 1.5px),
     radial-gradient(circle at 61px 165px, var(--suisou-color-tint) 1.5px, transparent 2.0px);
   background-size: 160px 192px;
-  animation: suisou-loading-rise-a 12s linear infinite;
+  animation: suisou-loading-in 0.2s ease-out var(--suisou-loading-delay, 0.4s) both, suisou-loading-rise-a 12s linear infinite;
 }
 :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::after {
   background:
@@ -361,7 +361,7 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
     radial-gradient(circle at 82px 115px, transparent 2.5px, var(--suisou-color-tint) 3.0px 4.0px, transparent 4.5px),
     radial-gradient(circle at 146px 38px, transparent 3px, var(--suisou-color-tint) 3.5px 4.5px, transparent 5px);
   background-size: 200px 240px;
-  animation: suisou-loading-rise-b 8s linear infinite;
+  animation: suisou-loading-in 0.2s ease-out var(--suisou-loading-delay, 0.4s) both, suisou-loading-rise-b 8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -371,9 +371,8 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
   }
   :where([data-suisou-body] progress:not(:indeterminate))::-webkit-progress-value { animation: none; }
   :where([data-suisou-body] progress:not(:indeterminate))::-moz-progress-bar { animation: none; }
-  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"] { animation-duration: 1ms; }
   :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::before,
-  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::after { animation: none; }
+  :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::after { animation: suisou-loading-in 1ms var(--suisou-loading-delay, 0.4s) both; }
 }
 
 @media (forced-colors: active) {

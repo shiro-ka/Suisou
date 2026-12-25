@@ -36,6 +36,7 @@
   max-inline-size: none;
   max-block-size: none;
   margin-inline: calc(-1 * var(--suisou-space-2));
+  border-radius: 0;
 }
 :is([data-suisou-tray=""], [data-suisou-tray="link"]) > [data-suisou-tray="bleed"]:first-child { margin-block-start: calc(-1 * var(--suisou-space-2)); }
 :is([data-suisou-tray=""], [data-suisou-tray="link"]) > [data-suisou-tray="bleed"]:last-child { margin-block-end: calc(-1 * var(--suisou-space-2)); }

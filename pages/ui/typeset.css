@@ -48,12 +48,16 @@
 
 [data-suisou-text~="typeset"] :where(:is(img, video):not([data-suisou-item], [data-suisou-item] > *, [data-suisou-item] > picture > *)) {
   display: block;
-  width: auto;
   max-width: min(100%, 40rem);
   height: auto;
   max-height: min(30rem, 50svh);
   margin-inline: auto;
   border-radius: var(--suisou-radius);
+}
+[data-suisou-text~="typeset"] :where(:is(img, video):not([data-suisou-item], [data-suisou-item] > *, [data-suisou-item] > picture > *, p:has(> :is(img, a) ~ img, > :is(img, a) ~ a > img) > *, p:has(> :is(img, a) ~ img, > :is(img, a) ~ a > img) > a > *)) { width: auto; }
+[data-suisou-text~="typeset"] :where(p:has(> :is(img, a) ~ img, > :is(img, a) ~ a > img)) :where(img:not([data-suisou-item])) {
+  display: inline;
+  margin-inline: 0;
 }
 
 [data-suisou-text~="typeset"] :where(figure:has(> :is(img, video) ~ :is(img, video))) {
