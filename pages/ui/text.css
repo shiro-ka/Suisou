@@ -2,7 +2,7 @@
 @property --suisou-type-lh { syntax: "*"; inherits: false; }
 
 :where(svg[data-suisou-text]) { display: inline-block; vertical-align: -0.125em; width: 1em; height: 1em; flex: none; }
-svg[data-suisou-text*="fs-"] { width: 1em; height: 1em; }
+svg:is([data-suisou-text~="fs-12"], [data-suisou-text~="fs-14"], [data-suisou-text~="fs-16"], [data-suisou-text~="fs-20"], [data-suisou-text~="fs-24"], [data-suisou-text~="fs-28"], [data-suisou-text~="fs-32"]) { width: 1em; height: 1em; }
 :where([data-suisou-text~="typeset"]) { --suisou-type-size: var(--suisou-fs-14); --suisou-type-lh: var(--suisou-lh-14); }
 [data-suisou-text~="fs-12"] { --suisou-type-size: var(--suisou-fs-12); --suisou-type-lh: var(--suisou-lh-12); }
 [data-suisou-text~="fs-14"] { --suisou-type-size: var(--suisou-fs-14); --suisou-type-lh: var(--suisou-lh-14); }
@@ -19,6 +19,8 @@ svg[data-suisou-text*="fs-"] { width: 1em; height: 1em; }
   [data-suisou-text~="s:fs-24"] { --suisou-type-size: var(--suisou-fs-24); --suisou-type-lh: var(--suisou-lh-24); }
   [data-suisou-text~="s:fs-28"] { --suisou-type-size: var(--suisou-fs-28); --suisou-type-lh: var(--suisou-lh-28); }
   [data-suisou-text~="s:fs-32"] { --suisou-type-size: var(--suisou-fs-32); --suisou-type-lh: var(--suisou-lh-32); }
+  [data-suisou-text*="s:fs-"] { font-size: var(--suisou-type-size); line-height: var(--suisou-type-lh); }
+  svg[data-suisou-text*="s:fs-"] { width: 1em; height: 1em; }
 }
 @media (min-width: 1024px) {
   [data-suisou-text~="m:fs-12"] { --suisou-type-size: var(--suisou-fs-12); --suisou-type-lh: var(--suisou-lh-12); }
@@ -28,6 +30,8 @@ svg[data-suisou-text*="fs-"] { width: 1em; height: 1em; }
   [data-suisou-text~="m:fs-24"] { --suisou-type-size: var(--suisou-fs-24); --suisou-type-lh: var(--suisou-lh-24); }
   [data-suisou-text~="m:fs-28"] { --suisou-type-size: var(--suisou-fs-28); --suisou-type-lh: var(--suisou-lh-28); }
   [data-suisou-text~="m:fs-32"] { --suisou-type-size: var(--suisou-fs-32); --suisou-type-lh: var(--suisou-lh-32); }
+  [data-suisou-text*="m:fs-"] { font-size: var(--suisou-type-size); line-height: var(--suisou-type-lh); }
+  svg[data-suisou-text*="m:fs-"] { width: 1em; height: 1em; }
 }
 @media (min-width: 1280px) {
   [data-suisou-text~="l:fs-12"] { --suisou-type-size: var(--suisou-fs-12); --suisou-type-lh: var(--suisou-lh-12); }
@@ -37,6 +41,8 @@ svg[data-suisou-text*="fs-"] { width: 1em; height: 1em; }
   [data-suisou-text~="l:fs-24"] { --suisou-type-size: var(--suisou-fs-24); --suisou-type-lh: var(--suisou-lh-24); }
   [data-suisou-text~="l:fs-28"] { --suisou-type-size: var(--suisou-fs-28); --suisou-type-lh: var(--suisou-lh-28); }
   [data-suisou-text~="l:fs-32"] { --suisou-type-size: var(--suisou-fs-32); --suisou-type-lh: var(--suisou-lh-32); }
+  [data-suisou-text*="l:fs-"] { font-size: var(--suisou-type-size); line-height: var(--suisou-type-lh); }
+  svg[data-suisou-text*="l:fs-"] { width: 1em; height: 1em; }
 }
 
 [data-suisou-text~="link"] {
@@ -60,8 +66,10 @@ svg[data-suisou-text*="fs-"] { width: 1em; height: 1em; }
 [data-suisou-text~="center"] { text-align: center; }
 [data-suisou-text~="start"]  { text-align: start; }
 [data-suisou-text~="end"]    { text-align: end; }
+:where([data-suisou-text~="clamp-1"]) { display: block; max-width: 100%; }
 [data-suisou-text~="clamp-1"] {
   min-width: 0;
+  flex-shrink: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -70,6 +78,7 @@ svg[data-suisou-text*="fs-"] { width: 1em; height: 1em; }
 [data-suisou-text~="break"] { overflow-wrap: anywhere; }
 [data-suisou-text~="clamp-2"] {
   min-width: 0;
+  flex-shrink: 1;
   overflow: clip;
   overflow-clip-margin: content-box;
   display: -webkit-box;
@@ -78,7 +87,7 @@ svg[data-suisou-text*="fs-"] { width: 1em; height: 1em; }
   line-clamp: 2;
 }
 
-[data-suisou-text*="fs-"], [data-suisou-text~="typeset"] { font-size: var(--suisou-type-size); line-height: var(--suisou-type-lh); }
+[data-suisou-text~="fs-12"], [data-suisou-text~="fs-14"], [data-suisou-text~="fs-16"], [data-suisou-text~="fs-20"], [data-suisou-text~="fs-24"], [data-suisou-text~="fs-28"], [data-suisou-text~="fs-32"], [data-suisou-text~="typeset"] { font-size: var(--suisou-type-size); line-height: var(--suisou-type-lh); }
 [data-suisou-text~="typeset"] { line-height: calc(var(--suisou-type-lh) + 0.25rem); }
 [data-suisou-text~="toc"] { font-size: var(--suisou-fs-14); line-height: var(--suisou-lh-14); }
 [data-suisou-text~="toc"]:where(ul), [data-suisou-text~="toc"] :where(ul) { list-style: none; margin: 0; padding: 0; }

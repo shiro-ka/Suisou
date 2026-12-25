@@ -20,7 +20,7 @@
 [data-suisou-layout~="middle"]  { justify-content: center; }
 [data-suisou-layout~="end"]     { justify-content: flex-end; }
 [data-suisou-layout~="between"] { justify-content: space-between; }
-[data-suisou-layout~="grow"] { flex: var(--suisou-grow, 1) 1 0; min-width: 0; min-height: 0; }
+[data-suisou-layout~="grow"] { flex: var(--suisou-grow, 1) 1 0%; min-width: 0; min-height: 0; }
 [data-suisou-layout~="grid"] {
   display: grid;
   grid-template-columns: var(--suisou-grid-cols, repeat(auto-fill, minmax(min(12rem, 100%), 1fr)));
@@ -35,7 +35,7 @@
   [data-suisou-layout~="s:stretch"] { align-items: stretch; }
   [data-suisou-layout~="s:center"] { align-items: center; }
   [data-suisou-layout~="s:wrap"] { flex-wrap: wrap; }
-  [data-suisou-layout~="s:grow"] { flex: var(--suisou-grow, 1) 1 0; min-width: 0; min-height: 0; }
+  [data-suisou-layout~="s:grow"] { flex: var(--suisou-grow, 1) 1 0%; min-width: 0; min-height: 0; }
   [data-suisou-layout~="s:grid"] {
     display: grid;
     grid-template-columns: var(--suisou-grid-cols, repeat(auto-fill, minmax(min(12rem, 100%), 1fr)));
@@ -54,7 +54,7 @@
   [data-suisou-layout~="m:stretch"] { align-items: stretch; }
   [data-suisou-layout~="m:center"] { align-items: center; }
   [data-suisou-layout~="m:wrap"] { flex-wrap: wrap; }
-  [data-suisou-layout~="m:grow"] { flex: var(--suisou-grow, 1) 1 0; min-width: 0; min-height: 0; }
+  [data-suisou-layout~="m:grow"] { flex: var(--suisou-grow, 1) 1 0%; min-width: 0; min-height: 0; }
   [data-suisou-layout~="m:grid"] {
     display: grid;
     grid-template-columns: var(--suisou-grid-cols, repeat(auto-fill, minmax(min(12rem, 100%), 1fr)));
@@ -73,7 +73,7 @@
   [data-suisou-layout~="l:stretch"] { align-items: stretch; }
   [data-suisou-layout~="l:center"] { align-items: center; }
   [data-suisou-layout~="l:wrap"] { flex-wrap: wrap; }
-  [data-suisou-layout~="l:grow"] { flex: var(--suisou-grow, 1) 1 0; min-width: 0; min-height: 0; }
+  [data-suisou-layout~="l:grow"] { flex: var(--suisou-grow, 1) 1 0%; min-width: 0; min-height: 0; }
   [data-suisou-layout~="l:grid"] {
     display: grid;
     grid-template-columns: var(--suisou-grid-cols, repeat(auto-fill, minmax(min(12rem, 100%), 1fr)));

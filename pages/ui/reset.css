@@ -17,6 +17,8 @@
   display: block;
   max-width: 100%;
 }
+:where([data-suisou-body]) :where(img, video) { height: auto; }
+:where([data-suisou-body]) :where(iframe) { max-width: 100%; }
 
 :where([data-suisou-body]) :where(button, input, textarea, select) {
   font: inherit;

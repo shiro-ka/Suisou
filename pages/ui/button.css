@@ -21,7 +21,7 @@
 [data-suisou-button] { text-decoration: none; }
 
 :where([data-suisou-body] button, [data-suisou-button]):hover {
-  background: var(--suisou-color-hover);
+  background-image: linear-gradient(var(--suisou-color-hover), var(--suisou-color-hover));
   color: var(--suisou-color-text);
 }
 :where([data-suisou-body] button, [data-suisou-button]):active { background: var(--suisou-color-tint); }
@@ -71,14 +71,14 @@
   padding-inline: var(--suisou-space-3);
 }
 
-:where([data-suisou-body] button, [data-suisou-button])[disabled],
+:where([data-suisou-body] button, [data-suisou-button]):disabled,
 :where([data-suisou-body] button, [data-suisou-button])[aria-disabled="true"] {
   color: var(--suisou-color-text-disabled);
   border-color: transparent;
   background: transparent;
   cursor: default;
 }
-[data-suisou-button~="outline"]:where([disabled], [aria-disabled="true"]) { border-color: var(--suisou-color-line-weak); }
+[data-suisou-button~="outline"]:where(:disabled, [aria-disabled="true"]) { border-color: var(--suisou-color-line-weak); }
 
 @media (forced-colors: active) {
   :where([data-suisou-body] button, [data-suisou-button])[aria-pressed="true"],

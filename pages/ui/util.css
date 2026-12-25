@@ -63,22 +63,22 @@
 [data-suisou~="container-l"] { max-width: 80rem; }
 
 [data-suisou~="min-screen"] { min-height: 100dvh; }
-[data-suisou~="scroll-y"] { overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable both-edges; }
-[data-suisou~="scroll-x"] { overflow-x: auto; overflow-y: hidden; }
+[data-suisou~="scroll-y"] { overflow-y: auto; scrollbar-gutter: stable both-edges; }
+[data-suisou~="scroll-x"] { overflow-x: auto; }
 @media (width >= 768px) {
   [data-suisou~="s:min-screen"] { min-height: 100dvh; }
-  [data-suisou~="s:scroll-y"] { overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable both-edges; }
-  [data-suisou~="s:scroll-x"] { overflow-x: auto; overflow-y: hidden; }
+  [data-suisou~="s:scroll-y"] { overflow-y: auto; scrollbar-gutter: stable both-edges; }
+  [data-suisou~="s:scroll-x"] { overflow-x: auto; }
 }
 @media (width >= 1024px) {
   [data-suisou~="m:min-screen"] { min-height: 100dvh; }
-  [data-suisou~="m:scroll-y"] { overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable both-edges; }
-  [data-suisou~="m:scroll-x"] { overflow-x: auto; overflow-y: hidden; }
+  [data-suisou~="m:scroll-y"] { overflow-y: auto; scrollbar-gutter: stable both-edges; }
+  [data-suisou~="m:scroll-x"] { overflow-x: auto; }
 }
 @media (width >= 1280px) {
   [data-suisou~="l:min-screen"] { min-height: 100dvh; }
-  [data-suisou~="l:scroll-y"] { overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable both-edges; }
-  [data-suisou~="l:scroll-x"] { overflow-x: auto; overflow-y: hidden; }
+  [data-suisou~="l:scroll-y"] { overflow-y: auto; scrollbar-gutter: stable both-edges; }
+  [data-suisou~="l:scroll-x"] { overflow-x: auto; }
 }
 
 [data-suisou~="hidden"] { display: none; }
@@ -96,9 +96,9 @@
 @media (width >= 1024px) { [data-suisou~="m:invisible"] { visibility: hidden; } }
 @media (width >= 1280px) { [data-suisou~="l:invisible"] { visibility: hidden; } }
 
-[hidden]:where(:not([hidden="until-found"])) { display: none; }
-dialog:not([open]) { display: none; }
-[popover]:not(:popover-open):not([data-suisou-tray~="drawer"]:is([data-suisou-tray~="s:dock"], [data-suisou-tray~="m:dock"], [data-suisou-tray~="l:dock"])) { display: none; }
+[hidden]:where([data-suisou-body] *, [data-suisou-body]):where(:not([hidden="until-found"])) { display: none; }
+dialog:where([data-suisou-body] *):not([open], :popover-open) { display: none; }
+[popover]:where([data-suisou-body] *):not(:popover-open):not([data-suisou-tray~="drawer"]:is([data-suisou-tray~="s:dock"], [data-suisou-tray~="m:dock"], [data-suisou-tray~="l:dock"])) { display: none; }
 @media (width <  768px)  { [popover][data-suisou-tray~="drawer"][data-suisou-tray~="s:dock"]:not(:popover-open) { display: none; } }
 @media (width <  1024px) { [popover][data-suisou-tray~="drawer"][data-suisou-tray~="m:dock"]:not(:popover-open) { display: none; } }
 @media (width <  1280px) { [popover][data-suisou-tray~="drawer"][data-suisou-tray~="l:dock"]:not(:popover-open) { display: none; } }

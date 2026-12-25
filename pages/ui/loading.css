@@ -1,9 +1,104 @@
 @property --suisou-size-spinner { syntax: "*"; inherits: false; }
-@property --suisou-loading-t { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --suisou-loading-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
-@keyframes suisou-loading-t { to { --suisou-loading-t: 1; } }
-@keyframes suisou-loading-a { to { --suisou-loading-a: 360deg; } }
+@keyframes suisou-loading-spin { to { --suisou-loading-a: 360deg; } }
+@keyframes suisou-loading-turn { to { rotate: 360deg; } }
+@keyframes suisou-loading-bubbles {
+  from {
+    background-position:
+      10% 0,
+      45% calc(var(--suisou-size-spinner, 2rem) * -0.605),
+      75% calc(var(--suisou-size-spinner, 2rem) * -0.175),
+      100% calc(var(--suisou-size-spinner, 2rem) * -1.04);
+  }
+  to {
+    background-position:
+      10% calc(var(--suisou-size-spinner, 2rem) * -0.9),
+      45% calc(var(--suisou-size-spinner, 2rem) * -1.705),
+      75% calc(var(--suisou-size-spinner, 2rem) * -0.875),
+      100% calc(var(--suisou-size-spinner, 2rem) * -2.34);
+  }
+}
+@keyframes suisou-loading-bubbles-fill {
+  from {
+    background-position:
+      10% 0,
+      45% calc(var(--suisou-size-spinner, 2rem) * -0.605),
+      75% calc(var(--suisou-size-spinner, 2rem) * -0.175),
+      100% calc(var(--suisou-size-spinner, 2rem) * -1.04),
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      10% calc(var(--suisou-size-spinner, 2rem) * -0.9),
+      45% calc(var(--suisou-size-spinner, 2rem) * -1.705),
+      75% calc(var(--suisou-size-spinner, 2rem) * -0.875),
+      100% calc(var(--suisou-size-spinner, 2rem) * -2.34),
+      0 0,
+      0 0;
+  }
+}
+@keyframes suisou-loading-bubbles-mask {
+  from {
+    mask-position:
+      10% 0,
+      45% calc(var(--suisou-size-spinner, 2rem) * -0.605),
+      75% calc(var(--suisou-size-spinner, 2rem) * -0.175),
+      100% calc(var(--suisou-size-spinner, 2rem) * -1.04),
+      0 0,
+      0 0;
+  }
+  to {
+    mask-position:
+      10% calc(var(--suisou-size-spinner, 2rem) * -0.9),
+      45% calc(var(--suisou-size-spinner, 2rem) * -1.705),
+      75% calc(var(--suisou-size-spinner, 2rem) * -0.875),
+      100% calc(var(--suisou-size-spinner, 2rem) * -2.34),
+      0 0,
+      0 0;
+  }
+}
+@keyframes suisou-loading-bubbles-fill-diamond {
+  from {
+    background-position:
+      0 0,
+      calc(var(--suisou-size-spinner, 2rem) * -1.0293) calc(var(--suisou-size-spinner, 2rem) * -0.605),
+      calc(var(--suisou-size-spinner, 2rem) * 0.1786) calc(var(--suisou-size-spinner, 2rem) * -0.175),
+      calc(var(--suisou-size-spinner, 2rem) * -0.8703) calc(var(--suisou-size-spinner, 2rem) * -1.04),
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      calc(var(--suisou-size-spinner, 2rem) * -0.9) calc(var(--suisou-size-spinner, 2rem) * -0.9),
+      calc(var(--suisou-size-spinner, 2rem) * -2.1293) calc(var(--suisou-size-spinner, 2rem) * -1.705),
+      calc(var(--suisou-size-spinner, 2rem) * -0.5214) calc(var(--suisou-size-spinner, 2rem) * -0.875),
+      calc(var(--suisou-size-spinner, 2rem) * -2.1703) calc(var(--suisou-size-spinner, 2rem) * -2.34),
+      0 0,
+      0 0;
+  }
+}
+@keyframes suisou-loading-bubbles-mask-diamond {
+  from {
+    mask-position:
+      0 0,
+      calc(var(--suisou-size-spinner, 2rem) * -1.0293) calc(var(--suisou-size-spinner, 2rem) * -0.605),
+      calc(var(--suisou-size-spinner, 2rem) * 0.1786) calc(var(--suisou-size-spinner, 2rem) * -0.175),
+      calc(var(--suisou-size-spinner, 2rem) * -0.8703) calc(var(--suisou-size-spinner, 2rem) * -1.04),
+      0 0,
+      0 0;
+  }
+  to {
+    mask-position:
+      calc(var(--suisou-size-spinner, 2rem) * -0.9) calc(var(--suisou-size-spinner, 2rem) * -0.9),
+      calc(var(--suisou-size-spinner, 2rem) * -2.1293) calc(var(--suisou-size-spinner, 2rem) * -1.705),
+      calc(var(--suisou-size-spinner, 2rem) * -0.5214) calc(var(--suisou-size-spinner, 2rem) * -0.875),
+      calc(var(--suisou-size-spinner, 2rem) * -2.1703) calc(var(--suisou-size-spinner, 2rem) * -2.34),
+      0 0,
+      0 0;
+  }
+}
 @keyframes suisou-loading-pulse { 50% { opacity: 0.35; } }
 @keyframes suisou-loading-bar { to { background-position: 5px -12px, 21px -15px, 40px -17px; } }
 
@@ -13,6 +108,7 @@
   display: inline-block;
   vertical-align: middle;
   flex: none;
+  print-color-adjust: exact;
   width: var(--suisou-size-spinner, 2rem);
   height: var(--suisou-size-spinner, 2rem);
   border: 0;
@@ -30,12 +126,12 @@
     calc(var(--suisou-size-spinner, 2rem) * 0.25) calc(var(--suisou-size-spinner, 2rem) * 0.7),
     calc(var(--suisou-size-spinner, 2rem) * 0.3) calc(var(--suisou-size-spinner, 2rem) * 1.3);
   background-position:
-    10% calc(var(--suisou-size-spinner, 2rem) * -0.9 * (0 + var(--suisou-loading-t))),
-    45% calc(var(--suisou-size-spinner, 2rem) * -1.1 * (0.55 + var(--suisou-loading-t))),
-    75% calc(var(--suisou-size-spinner, 2rem) * -0.7 * (0.25 + var(--suisou-loading-t))),
-    100% calc(var(--suisou-size-spinner, 2rem) * -1.3 * (0.8 + var(--suisou-loading-t)));
+    10% 0,
+    45% calc(var(--suisou-size-spinner, 2rem) * -0.605),
+    75% calc(var(--suisou-size-spinner, 2rem) * -0.175),
+    100% calc(var(--suisou-size-spinner, 2rem) * -1.04);
   mask-image: radial-gradient(closest-side, black 55%, transparent);
-  animation: suisou-loading-t 4s linear infinite;
+  animation: suisou-loading-bubbles 4s linear infinite;
 }
 :where([data-suisou-body] progress:indeterminate)::-webkit-progress-bar { background: transparent; }
 :where([data-suisou-body] progress:indeterminate)::-moz-progress-bar { background: transparent; }
@@ -80,13 +176,13 @@ progress:indeterminate[data-suisou-loading~="window"] {
     100% 100%,
     100% 100%;
   mask-position:
-    10% calc(var(--suisou-size-spinner, 2rem) * -0.9 * (0 + var(--suisou-loading-t))),
-    45% calc(var(--suisou-size-spinner, 2rem) * -1.1 * (0.55 + var(--suisou-loading-t))),
-    75% calc(var(--suisou-size-spinner, 2rem) * -0.7 * (0.25 + var(--suisou-loading-t))),
-    100% calc(var(--suisou-size-spinner, 2rem) * -1.3 * (0.8 + var(--suisou-loading-t))),
+    10% 0,
+    45% calc(var(--suisou-size-spinner, 2rem) * -0.605),
+    75% calc(var(--suisou-size-spinner, 2rem) * -0.175),
+    100% calc(var(--suisou-size-spinner, 2rem) * -1.04),
     0 0,
     0 0;
-  animation: suisou-loading-t 4s linear infinite, suisou-loading-a 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation: suisou-loading-bubbles-mask 4s linear infinite, suisou-loading-spin 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 progress:indeterminate[data-suisou-loading~="window"][data-suisou-loading~="fill"] {
   background-image:
@@ -107,18 +203,19 @@ progress:indeterminate[data-suisou-loading~="window"][data-suisou-loading~="fill
     100% 100%,
     100% 100%;
   background-position:
-    10% calc(var(--suisou-size-spinner, 2rem) * -0.9 * (0 + var(--suisou-loading-t))),
-    45% calc(var(--suisou-size-spinner, 2rem) * -1.1 * (0.55 + var(--suisou-loading-t))),
-    75% calc(var(--suisou-size-spinner, 2rem) * -0.7 * (0.25 + var(--suisou-loading-t))),
-    100% calc(var(--suisou-size-spinner, 2rem) * -1.3 * (0.8 + var(--suisou-loading-t))),
+    10% 0,
+    45% calc(var(--suisou-size-spinner, 2rem) * -0.605),
+    75% calc(var(--suisou-size-spinner, 2rem) * -0.175),
+    100% calc(var(--suisou-size-spinner, 2rem) * -1.04),
     0 0,
     0 0;
   mask-image: none;
+  animation: suisou-loading-bubbles-fill 4s linear infinite, suisou-loading-spin 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 progress:indeterminate[data-suisou-loading~="simple"] {
   border: calc(var(--suisou-size-spinner, 2rem) / 16) solid transparent;
-  background-image: conic-gradient(from var(--suisou-loading-a), currentColor 0 25%, var(--suisou-color-line-weak) 0);
+  background-image: conic-gradient(currentColor 0 25%, var(--suisou-color-line-weak) 0);
   background-origin: border-box;
   background-clip: border-box;
   background-repeat: no-repeat;
@@ -131,7 +228,11 @@ progress:indeterminate[data-suisou-loading~="simple"] {
   mask-repeat: no-repeat;
   mask-size: 100% 100%;
   mask-position: 0 0;
-  animation: suisou-loading-a 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation: suisou-loading-turn 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+progress:indeterminate[data-suisou-loading~="simple"]:is([data-suisou-loading~="square"], [data-suisou-loading~="diamond"]) {
+  background-image: conic-gradient(from var(--suisou-loading-a), currentColor 0 25%, var(--suisou-color-line-weak) 0);
+  animation: suisou-loading-spin 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 progress:indeterminate:is([data-suisou-loading~="window"], [data-suisou-loading~="simple"])[data-suisou-loading~="square"] { border-radius: min(var(--suisou-radius), var(--suisou-size-spinner, 2rem) * 0.25); }
@@ -152,12 +253,13 @@ progress:indeterminate[data-suisou-loading~="window"][data-suisou-loading~="diam
     100% 100%,
     100% 100%;
   mask-position:
-    calc(var(--suisou-size-spinner, 2rem) * 0.0 - var(--suisou-size-spinner, 2rem) * 0.9 * (0 + var(--suisou-loading-t))) calc(var(--suisou-size-spinner, 2rem) * -0.9 * (0 + var(--suisou-loading-t))),
-    calc(var(--suisou-size-spinner, 2rem) * -0.4243 - var(--suisou-size-spinner, 2rem) * 1.1 * (0.55 + var(--suisou-loading-t))) calc(var(--suisou-size-spinner, 2rem) * -1.1 * (0.55 + var(--suisou-loading-t))),
-    calc(var(--suisou-size-spinner, 2rem) * 0.3536 - var(--suisou-size-spinner, 2rem) * 0.7 * (0.25 + var(--suisou-loading-t))) calc(var(--suisou-size-spinner, 2rem) * -0.7 * (0.25 + var(--suisou-loading-t))),
-    calc(var(--suisou-size-spinner, 2rem) * 0.1697 - var(--suisou-size-spinner, 2rem) * 1.3 * (0.8 + var(--suisou-loading-t))) calc(var(--suisou-size-spinner, 2rem) * -1.3 * (0.8 + var(--suisou-loading-t))),
+    0 0,
+    calc(var(--suisou-size-spinner, 2rem) * -1.0293) calc(var(--suisou-size-spinner, 2rem) * -0.605),
+    calc(var(--suisou-size-spinner, 2rem) * 0.1786) calc(var(--suisou-size-spinner, 2rem) * -0.175),
+    calc(var(--suisou-size-spinner, 2rem) * -0.8703) calc(var(--suisou-size-spinner, 2rem) * -1.04),
     0 0,
     0 0;
+  animation: suisou-loading-bubbles-mask-diamond 4s linear infinite, suisou-loading-spin 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 progress:indeterminate[data-suisou-loading~="window"][data-suisou-loading~="fill"][data-suisou-loading~="diamond"] {
   background-repeat: repeat, repeat, repeat, repeat, no-repeat, no-repeat;
@@ -169,12 +271,13 @@ progress:indeterminate[data-suisou-loading~="window"][data-suisou-loading~="fill
     100% 100%,
     100% 100%;
   background-position:
-    calc(var(--suisou-size-spinner, 2rem) * 0.0 - var(--suisou-size-spinner, 2rem) * 0.9 * (0 + var(--suisou-loading-t))) calc(var(--suisou-size-spinner, 2rem) * -0.9 * (0 + var(--suisou-loading-t))),
-    calc(var(--suisou-size-spinner, 2rem) * -0.4243 - var(--suisou-size-spinner, 2rem) * 1.1 * (0.55 + var(--suisou-loading-t))) calc(var(--suisou-size-spinner, 2rem) * -1.1 * (0.55 + var(--suisou-loading-t))),
-    calc(var(--suisou-size-spinner, 2rem) * 0.3536 - var(--suisou-size-spinner, 2rem) * 0.7 * (0.25 + var(--suisou-loading-t))) calc(var(--suisou-size-spinner, 2rem) * -0.7 * (0.25 + var(--suisou-loading-t))),
-    calc(var(--suisou-size-spinner, 2rem) * 0.1697 - var(--suisou-size-spinner, 2rem) * 1.3 * (0.8 + var(--suisou-loading-t))) calc(var(--suisou-size-spinner, 2rem) * -1.3 * (0.8 + var(--suisou-loading-t))),
+    0 0,
+    calc(var(--suisou-size-spinner, 2rem) * -1.0293) calc(var(--suisou-size-spinner, 2rem) * -0.605),
+    calc(var(--suisou-size-spinner, 2rem) * 0.1786) calc(var(--suisou-size-spinner, 2rem) * -0.175),
+    calc(var(--suisou-size-spinner, 2rem) * -0.8703) calc(var(--suisou-size-spinner, 2rem) * -1.04),
     0 0,
     0 0;
+  animation: suisou-loading-bubbles-fill-diamond 4s linear infinite, suisou-loading-spin 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 :where([data-suisou-body] progress:not(:indeterminate)) {
@@ -186,6 +289,7 @@ progress:indeterminate[data-suisou-loading~="window"][data-suisou-loading~="fill
   border: 0;
   border-radius: var(--suisou-radius-pill);
   background: var(--suisou-color-line-weak);
+  print-color-adjust: exact;
   overflow: hidden;
 }
 :where([data-suisou-body] progress:not(:indeterminate))::-webkit-progress-bar { background: var(--suisou-color-line-weak); border-radius: var(--suisou-radius-pill); }
