@@ -234,9 +234,10 @@
 [data-suisou-text~="typeset"] :where(details > summary:dir(rtl))::before { scale: -1 1; }
 [data-suisou-text~="typeset"] :where(details[open] > summary:dir(rtl))::before { rotate: -90deg; }
 
-[data-suisou-text~="typeset"] :where(details)::details-content { padding-inline: var(--suisou-space-3); }
+[data-suisou-text~="typeset"] :where(details)::details-content { padding: var(--suisou-space-2) var(--suisou-space-3); }
 [data-suisou-text~="typeset"] :where(details[open])::details-content { animation: suisou-details-open var(--suisou-duration) var(--suisou-ease); }
-[data-suisou-text~="typeset"] :where(details > :not(summary)) { margin-block: var(--suisou-space-2); }
+[data-suisou-text~="typeset"] :where(details > :not(summary)) { margin-block: 0; }
+[data-suisou-text~="typeset"] :where(details > :not(summary) + :not(summary)) { margin-block-start: var(--suisou-space-2); }
 
 @keyframes suisou-details-open { from { opacity: 0; translate: 0 -0.25rem; } }
 
