@@ -80,7 +80,7 @@
 
 [data-suisou-text~="typeset"] :where(dt) { color: var(--suisou-color-text-note); font-weight: 700; }
 [data-suisou-text~="typeset"] :where(dd) { margin-block-start: var(--suisou-space-1); padding-inline-start: var(--suisou-space-4); }
-[data-suisou-text~="typeset"] :where(dd + dt) { margin-block-start: var(--suisou-space-3); }
+[data-suisou-text~="typeset"] :where(dd + dt, dl > div + div) { margin-block-start: var(--suisou-space-3); }
 
 [data-suisou-text~="typeset"] :where(blockquote) {
   position: relative;
@@ -291,4 +291,4 @@
 [data-suisou-text~="typeset"] :where(table) :where(thead th:first-child) { border-start-start-radius: var(--suisou-radius); }
 [data-suisou-text~="typeset"] :where(table) :where(thead th:last-child) { border-start-end-radius: var(--suisou-radius); }
 
-[data-suisou-text~="typeset"] :where(table) :where(tbody tr:last-child) :where(th, td) { border-bottom: 0; }
+[data-suisou-text~="typeset"] :where(table > :last-child > tr:last-child) > :where(th, td) { border-bottom: 0; }
