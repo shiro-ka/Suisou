@@ -337,10 +337,7 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
   content: "";
   position: fixed;
   z-index: -1;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: calc(100vh + 240px);
+  inset: 0 0 -240px 0;
 }
 :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::before {
   background:
