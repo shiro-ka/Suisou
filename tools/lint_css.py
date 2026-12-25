@@ -12,7 +12,7 @@ TARGET_EXT = (".css", ".html", ".js")
 
 TRAY_EDGES = {"right", "left", "top", "bottom"}
 TRAY_DOCKS = {"s:dock", "m:dock", "l:dock"}
-ITEM_KINDS = {"media", "circle", "square", "field", "tag", "notice"}
+ITEM_KINDS = {"media", "circle", "square", "frame", "field", "tag", "notice"}
 COLOR_WORDS = {"note", "accent", "success", "warning", "error"}
 SHELL_SLOTS = {"header", "main", "footer", "nav"}
 SHELL_QUIET = {"script", "template", "style", "noscript", "dialog", "link", "meta"}
