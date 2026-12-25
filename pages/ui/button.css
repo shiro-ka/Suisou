@@ -45,20 +45,20 @@
 [data-suisou-button~="outline"]:where([data-suisou~="success"]) { border-color: var(--suisou-color-success); }
 [data-suisou-button~="outline"]:where([data-suisou~="warning"]) { border-color: var(--suisou-color-warning); }
 
-:where([data-suisou-body] button, [data-suisou-button])[aria-pressed="true"],
-:where([data-suisou-body] button, [data-suisou-button])[aria-current]:where(:not([aria-current="false"])),
-:where([data-suisou-body] a:is([data-suisou-item], [data-suisou-tray="link"]))[aria-current]:where(:not([aria-current="false"])) {
+:where([data-suisou-body] button, [data-suisou-button])[aria-pressed="true"]:where(:not(:disabled, [aria-disabled="true"])),
+:where([data-suisou-body] button, [data-suisou-button])[aria-current]:where(:not([aria-current="false"])):where(:not(:disabled, [aria-disabled="true"])),
+:where([data-suisou-body] a:is([data-suisou-item], [data-suisou-tray="link"]))[aria-current]:where(:not([aria-current="false"])):where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--suisou-color-tint);
   color: var(--suisou-color-text);
 }
-:where([data-suisou-body] button, [data-suisou-button])[aria-pressed="true"][data-suisou],
-:where([data-suisou-body] button, [data-suisou-button])[aria-current]:not([aria-current="false"])[data-suisou],
-:where([data-suisou-body] a:is([data-suisou-item], [data-suisou-tray="link"]))[aria-current]:not([aria-current="false"])[data-suisou] { color: var(--suisou-color-text); }
-[data-suisou~="accent"]:where([data-suisou-body] button, [data-suisou-button]):where([aria-pressed="true"], [aria-current]:not([aria-current="false"]))  { background: var(--suisou-color-accent-tint); }
-[data-suisou~="error"]:where([data-suisou-body] button, [data-suisou-button]):where([aria-pressed="true"], [aria-current]:not([aria-current="false"]))   { background: var(--suisou-color-error-tint); }
-[data-suisou~="success"]:where([data-suisou-body] button, [data-suisou-button]):where([aria-pressed="true"], [aria-current]:not([aria-current="false"])) { background: var(--suisou-color-success-tint); }
-[data-suisou~="warning"]:where([data-suisou-body] button, [data-suisou-button]):where([aria-pressed="true"], [aria-current]:not([aria-current="false"])) { background: var(--suisou-color-warning-tint); }
-:where([data-suisou-body] button, [data-suisou-button]):is([aria-pressed="true"], [aria-current]:not([aria-current="false"])):where(:hover) {
+:where([data-suisou-body] button, [data-suisou-button])[aria-pressed="true"][data-suisou]:where(:not(:disabled, [aria-disabled="true"])),
+:where([data-suisou-body] button, [data-suisou-button])[aria-current]:where(:not([aria-current="false"]))[data-suisou]:where(:not(:disabled, [aria-disabled="true"])),
+:where([data-suisou-body] a:is([data-suisou-item], [data-suisou-tray="link"]))[aria-current]:where(:not([aria-current="false"]))[data-suisou]:where(:not(:disabled, [aria-disabled="true"])) { color: var(--suisou-color-text); }
+[data-suisou~="accent"]:where([data-suisou-body] button, [data-suisou-button]):where([aria-pressed="true"], [aria-current]:not([aria-current="false"])):where(:not(:disabled, [aria-disabled="true"]))  { background: var(--suisou-color-accent-tint); }
+[data-suisou~="error"]:where([data-suisou-body] button, [data-suisou-button]):where([aria-pressed="true"], [aria-current]:not([aria-current="false"])):where(:not(:disabled, [aria-disabled="true"]))   { background: var(--suisou-color-error-tint); }
+[data-suisou~="success"]:where([data-suisou-body] button, [data-suisou-button]):where([aria-pressed="true"], [aria-current]:not([aria-current="false"])):where(:not(:disabled, [aria-disabled="true"])) { background: var(--suisou-color-success-tint); }
+[data-suisou~="warning"]:where([data-suisou-body] button, [data-suisou-button]):where([aria-pressed="true"], [aria-current]:not([aria-current="false"])):where(:not(:disabled, [aria-disabled="true"])) { background: var(--suisou-color-warning-tint); }
+:where([data-suisou-body] button, [data-suisou-button]):is([aria-pressed="true"], [aria-current]:not([aria-current="false"])):where(:not(:disabled, [aria-disabled="true"])):where(:hover) {
   background-image: linear-gradient(var(--suisou-color-hover), var(--suisou-color-hover));
 }
 
@@ -70,6 +70,7 @@
   display: flex;
   width: 100%;
   justify-content: flex-start;
+  text-align: start;
   padding-inline: var(--suisou-space-3);
 }
 
@@ -81,14 +82,27 @@
   cursor: default;
 }
 [data-suisou-button~="outline"]:where(:disabled, [aria-disabled="true"]) { border-color: var(--suisou-color-line-weak); }
+:where([data-suisou-body] button, [data-suisou-button], [data-suisou-body] a:is([data-suisou-item], [data-suisou-tray="link"])):where([aria-pressed="true"], [aria-current]:not([aria-current="false"])):is(:disabled, [aria-disabled="true"]) {
+  background: var(--suisou-color-line-weak);
+  color: var(--suisou-color-text-disabled);
+}
 
 @media (forced-colors: active) {
-  :where([data-suisou-body] button, [data-suisou-button])[aria-pressed="true"],
-  :where([data-suisou-body] button, [data-suisou-button])[aria-current]:not([aria-current="false"]),
-  :where([data-suisou-body] a:is([data-suisou-item], [data-suisou-tray="link"]))[aria-current]:not([aria-current="false"]) {
+  :where([data-suisou-body] button, [data-suisou-button])[aria-pressed="true"]:where(:not(:disabled, [aria-disabled="true"])),
+  :where([data-suisou-body] button, [data-suisou-button])[aria-current]:where(:not([aria-current="false"])):where(:not(:disabled, [aria-disabled="true"])),
+  :where([data-suisou-body] a:is([data-suisou-item], [data-suisou-tray="link"]))[aria-current]:where(:not([aria-current="false"])):where(:not(:disabled, [aria-disabled="true"])),
+  :where([data-suisou-body] button, [data-suisou-button])[aria-pressed="true"][data-suisou]:where(:not(:disabled, [aria-disabled="true"])),
+  :where([data-suisou-body] button, [data-suisou-button])[aria-current]:where(:not([aria-current="false"]))[data-suisou]:where(:not(:disabled, [aria-disabled="true"])),
+  :where([data-suisou-body] a:is([data-suisou-item], [data-suisou-tray="link"]))[aria-current]:where(:not([aria-current="false"]))[data-suisou]:where(:not(:disabled, [aria-disabled="true"])) {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
     border-color: Highlight;
+  }
+  :where([data-suisou-body] button, [data-suisou-button], [data-suisou-body] a:is([data-suisou-item], [data-suisou-tray="link"])):where([aria-pressed="true"], [aria-current]:not([aria-current="false"])):is(:disabled, [aria-disabled="true"]) {
+    forced-color-adjust: none;
+    background: GrayText;
+    color: Canvas;
+    border-color: GrayText;
   }
 }

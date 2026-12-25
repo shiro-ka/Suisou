@@ -292,7 +292,7 @@ progress:indeterminate[data-suisou-loading~="window"][data-suisou-loading~="fill
   print-color-adjust: exact;
   overflow: hidden;
 }
-:where([data-suisou-body] progress:not(:indeterminate))::-webkit-progress-bar { background: var(--suisou-color-line-weak); border-radius: var(--suisou-radius-pill); }
+:where([data-suisou-body] progress:not(:indeterminate))::-webkit-progress-bar { background: transparent; }
 :where([data-suisou-body] progress:not(:indeterminate))::-webkit-progress-value {
   background:
     radial-gradient(circle, var(--suisou-color-text) 1.5px, transparent 2px) 5px 0 / 37px 12px,
@@ -330,6 +330,7 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
   animation: suisou-loading-in 0.2s ease-out var(--suisou-loading-delay, 0.4s) both;
 }
 [data-suisou-item~="circle"]:not(img)[aria-busy="true"] { clip-path: circle(50%); }
+:is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]:focus-visible { outline-offset: -2px; }
 :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"] > * { visibility: hidden; }
 :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::before,
 :is([data-suisou-tray=""], [data-suisou-tray="link"], [data-suisou-item~="circle"], [data-suisou-item~="square"], [data-suisou-item~="frame"]):not(img)[aria-busy="true"]::after {
@@ -388,7 +389,6 @@ progress:not(:indeterminate)[data-suisou-loading~="simple"]::-moz-progress-bar {
     background: Canvas;
     box-shadow: inset 0 0 0 1px CanvasText;
   }
-  :where([data-suisou-body] progress:not(:indeterminate))::-webkit-progress-bar { background: transparent; }
   :where([data-suisou-body] progress:not(:indeterminate))::-webkit-progress-value { background: Highlight; }
   :where([data-suisou-body] progress:not(:indeterminate))::-moz-progress-bar { background: Highlight; }
 }

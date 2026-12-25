@@ -9,7 +9,7 @@
   max-width: 100%;
 }
 
-:where([data-suisou-body] select:not([multiple], [size])) {
+:where([data-suisou-body] :is(select:not([multiple], [size]:not([size="1"])), input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]))) {
   padding-block: 0;
   block-size: var(--suisou-size-button);
 }
@@ -27,8 +27,7 @@
 
 :where([data-suisou-body] :is(input, textarea, select))[aria-invalid="true"] { border-color: var(--suisou-color-error); }
 
-:where([data-suisou-body] :is(input, textarea, select)):disabled,
-:where([data-suisou-body] :is(input, textarea, select))[aria-disabled="true"] {
+:where([data-suisou-body] :is(input:not([type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="image"], [type="hidden"]), textarea, select)):is(:disabled, [aria-disabled="true"]) {
   color: var(--suisou-color-text-disabled);
   border-color: var(--suisou-color-line-weak);
   background: transparent;
