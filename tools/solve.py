@@ -79,7 +79,7 @@ LADDERS = {
 
     "dark": {"bg":.18, "panel":.22, "item":.28, "tint":.33,
              "text-disabled":.62,
-             "accent":.74, "text-note":.78, "text-main":.94},
+             "accent":.75, "text-note":.78, "text-main":.94},
 
     "dim":  {"bg":.29, "panel":.33, "item":.39, "tint":.44,
              "text-disabled":.74,
@@ -142,7 +142,7 @@ PAIRS = [
     ("color-error","color-error-tint",3.0),
     ("color-warning","color-warning-tint",3.0),
     ("color-success","color-success-tint",3.0),
-    ("color-accent","color-accent-tint",3.0),
+    ("color-accent","color-accent-tint",4.5),
     ("color-text","hover-on-accent-tint",4.5),
     ("color-text","hover-on-tint",4.5),
     ("color-text","field-on-bg",4.5),
@@ -160,6 +160,7 @@ PAIRS = [
     ("color-text-control","color-tint",4.5),
     ("color-text-control","color-accent-tint",4.5),
 ]
+PAIR_NEED = {"shoal": {("color-accent","color-accent-tint"): 4.0}}
 
 def ladder(t):
     D = dict(LADDERS[t["ladder"]])
@@ -263,6 +264,7 @@ def pair_results(t, acc_name, acc_h):
         k[f"field-on-{st}"] = over(top, alpha, k[f"color-{st}"])
     rows = []
     for a, b, need in PAIRS:
+        need = PAIR_NEED.get(t["name"], {}).get((a, b), need)
         if k.get(a) is None or k.get(b) is None:
             rows.append({"a":a,"b":b,"need":need,"value":None,"pass":False})
             continue
