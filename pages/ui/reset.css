@@ -11,6 +11,8 @@
 
 :where([data-suisou-body]) :where(ul, ol) {
   padding-inline-start: 0;
+}
+:where([data-suisou-body]) :where(ul, ol):where(:not([data-suisou-text~="typeset"] *)) {
   list-style: none;
 }
 
