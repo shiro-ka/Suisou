@@ -30,6 +30,7 @@
 :where([data-suisou-body] button, [data-suisou-button]) > svg {
   width: var(--suisou-size-icon);
   height: var(--suisou-size-icon);
+  max-width: none;
   margin-block: calc((1lh - var(--suisou-size-icon)) / 2);
   flex: none;
 }

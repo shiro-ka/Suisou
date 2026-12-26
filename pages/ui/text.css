@@ -1,7 +1,7 @@
 @property --suisou-type-size { syntax: "*"; inherits: false; }
 @property --suisou-type-lh { syntax: "*"; inherits: false; }
 
-:where(svg[data-suisou-text]) { display: inline-block; vertical-align: -0.125em; width: 1em; height: 1em; flex: none; }
+:where(svg[data-suisou-text]) { display: inline-block; vertical-align: -0.125em; width: 1em; height: 1em; max-width: none; flex: none; }
 svg:is([data-suisou-text~="fs-12"], [data-suisou-text~="fs-14"], [data-suisou-text~="fs-16"], [data-suisou-text~="fs-20"], [data-suisou-text~="fs-24"], [data-suisou-text~="fs-28"], [data-suisou-text~="fs-32"]) { width: 1em; height: 1em; }
 :where([data-suisou-text~="typeset"]) { --suisou-type-size: var(--suisou-fs-14); --suisou-type-lh: var(--suisou-lh-14); }
 [data-suisou-text~="fs-12"] { --suisou-type-size: var(--suisou-fs-12); --suisou-type-lh: var(--suisou-lh-12); }

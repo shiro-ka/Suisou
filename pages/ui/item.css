@@ -74,7 +74,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  flex: 1 1 auto;
+  flex: 1 9999 auto;
   min-width: 0;
 }
 [data-suisou-item~="field"] > :where(input, textarea, select):focus-visible { outline: none; }
@@ -111,6 +111,7 @@
   padding: 0;
   overflow: hidden;
   object-fit: cover;
+  max-width: none;
 }
 [data-suisou-item~="circle"] {
   width: var(--suisou-size-circle, 2rem);
@@ -176,6 +177,7 @@
 [data-suisou-item~="tag"] > svg {
   width: var(--suisou-size-icon-small);
   height: var(--suisou-size-icon-small);
+  max-width: none;
   margin-block: 0;
   flex: none;
 }
